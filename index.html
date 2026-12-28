@@ -42,7 +42,7 @@
                         display: ['Unbounded', 'sans-serif'],
                     },
                     colors: {
-                        base: '#07090F',
+                        obsidian: '#07090F',
                         surface: '#0f1117',
                     }
                 }
@@ -52,10 +52,20 @@
 
     <!-- Custom minimal styles for glassmorphism, glow & animations -->
     <style>
+        html {
+            color-scheme: dark;
+        }
+
         body {
             background-color: #030714;
             color: #f4f4f5;
             overflow-x: hidden;
+        }
+
+        #service-select,
+        #service-select option {
+            background-color: #0f1117;
+            color: #f4f4f5;
         }
 
         .glass {
@@ -609,7 +619,7 @@
                                 </li>
                             </ul>
 
-                            <p class="text-xs text-zinc-500">
+                            <p class="text-xs text-zinc-400">
                                 Возможна облегчённая версия на статических данных без базы либо полная версия с админкой, PostgreSQL и облаком.
                             </p>
 
@@ -617,6 +627,96 @@
                                 <button onclick="openModal('Корпоративный сайт-каталог + Mini App')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
                                     Обсудить такой проект
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Featured Showcase: MenuWall — Digital Signage Platform -->
+                <!-- Адрес лендинга меняется в одной строке в <script>: const MENUWALL_URL = '...' -->
+                <article id="menuwall" class="glass rounded-3xl p-6 sm:p-8 lg:p-10 mt-6 sm:mt-8 border border-amber-400/20 shadow-2xl shadow-black/40 reveal">
+                    <div class="grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                        <!-- Description & Feature List (Left on desktop for visual rhythm) -->
+                        <div class="lg:col-span-6 lg:order-1 order-2 space-y-5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-xs font-medium text-indigo-300">
+                                    Собственная разработка
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-xs font-medium text-amber-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                    Активная разработка и тестирование
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-display text-xl sm:text-2xl font-semibold text-white leading-snug">
+                                    MenuWall — управление цифровыми экранами
+                                </h3>
+                                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mt-2.5">
+                                    Собственная программная платформа для управления цифровыми менюбордами, рекламными экранами и видеостенами. Единая студия управления контентом, гибкие группы экранов, расписание эфира, динамические HTML-шаблоны и автономный Android Player.
+                                </p>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm text-zinc-200 leading-relaxed">
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><strong class="text-white font-semibold">MenuWall Studio</strong> — медиатека, группы дисплеев, расписание, публикация и мониторинг эфира.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><strong class="text-white font-semibold">Автономный Android Player</strong> — показ видео, изображений и HTML с локальным сохранением программ.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><strong class="text-white font-semibold">Гибкие конфигурации</strong> — независимые экраны, связки 2+2, видеостены и смешанные группы.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><strong class="text-white font-semibold">Динамические HTML-шаблоны</strong> — редактируемые цены, тексты, масштаб фото и плавные переходы.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <svg class="w-4 h-4 text-amber-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><strong class="text-white font-semibold">Контроль и расписание</strong> — смена программ по времени дня, ручной запуск, пауза и возврат к автопоказу.</span>
+                                </li>
+                            </ul>
+
+                            <p class="text-xs text-zinc-400 leading-relaxed">
+                                Проект развивается и проходит испытания на реальном оборудовании. Открыты к сотрудничеству с пилотными клиентами, интеграторами и технологическими партнёрами.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <a id="menuwall-link" href="https://menuwall.1neuro.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+                                    <span>Подробнее о проекте</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <button onclick="openModal('MenuWall — пилот / партнёрство')" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-200 hover:text-white font-semibold text-sm transition-all active:scale-95">
+                                    Обсудить пилот
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Preview Image & Component Pills (Right on desktop, top on mobile) -->
+                        <div class="lg:col-span-6 lg:order-2 order-1 space-y-3 min-w-0">
+                            <div class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b12] aspect-[16/9]">
+                                <img src="images/menuwall-preview.webp"
+                                     alt="MenuWall — концепция ресторана с четырьмя вертикальными цифровыми экранами"
+                                     width="1200"
+                                     height="675"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]">
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 py-3 flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-medium text-zinc-200">Иллюстрация сценария · 2 меню + 2 промо</span>
+                                    <span id="menuwall-host" class="font-mono text-[10px] text-zinc-300 bg-black/50 border border-white/[0.12] px-2 py-0.5 rounded-md hidden sm:inline-block">
+                                        menuwall.1neuro.ru
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">MenuWall Studio</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">Android Player</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">HTML-шаблоны</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">Видеостены</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/25 text-[11px] font-medium text-amber-300">Пилот / партнёрство</span>
                             </div>
                         </div>
                     </div>
@@ -742,6 +842,7 @@
                             <option value="Дашборды и автоматизация" class="bg-[#0f1117] text-white">Дашборды и автоматизация</option>
                             <option value="ИИ-контент и медиа" class="bg-[#0f1117] text-white">ИИ-контент и медиа</option>
                             <option value="Экраны и киоски" class="bg-[#0f1117] text-white">Экраны и киоски</option>
+                            <option value="MenuWall — пилот / партнёрство" class="bg-[#0f1117] text-white">MenuWall — пилот / партнёрство</option>
                             <option value="Партнёрство / Предложение по домену 1neuro.ru" class="bg-[#0f1117] text-white">Партнёрство / Предложение по домену 1neuro.ru</option>
                         </select>
                     </div>
@@ -928,19 +1029,26 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // --- 0. Ссылка на демо-дашборд (замени на свой поддомен при необходимости) ---
+        // --- 0. Ссылки на проекты (меняются в двух строках) ---
         const DEMO_CAFE_URL = 'https://demo.1neuro.ru';
-        (function syncDemoLinks() {
-            const linkEl = document.getElementById('demo-cafe-link');
-            const hostEl = document.getElementById('demo-cafe-host');
-            if (linkEl) linkEl.href = DEMO_CAFE_URL;
-            if (hostEl) {
-                try {
-                    hostEl.textContent = new URL(DEMO_CAFE_URL).hostname;
-                } catch (_) {
-                    hostEl.textContent = DEMO_CAFE_URL;
+        const MENUWALL_URL = 'https://menuwall.1neuro.ru/';
+        (function syncProjectLinks() {
+            const bindings = [
+                { url: DEMO_CAFE_URL, linkId: 'demo-cafe-link', hostId: 'demo-cafe-host' },
+                { url: MENUWALL_URL, linkId: 'menuwall-link', hostId: 'menuwall-host' }
+            ];
+            bindings.forEach(({ url, linkId, hostId }) => {
+                const linkEl = document.getElementById(linkId);
+                const hostEl = document.getElementById(hostId);
+                if (linkEl) linkEl.href = url;
+                if (hostEl) {
+                    try {
+                        hostEl.textContent = new URL(url).hostname;
+                    } catch (_) {
+                        hostEl.textContent = url;
+                    }
                 }
-            }
+            });
         })();
 
         // --- 1. Cases Data & Interactive Switcher ---
