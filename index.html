@@ -269,6 +269,10 @@
                 <a href="#solutions" class="hover:text-white transition-colors">Решения</a>
                 <a href="#cases" class="hover:text-white transition-colors">Кейсы</a>
                 <a href="#process" class="hover:text-white transition-colors">Как работаем</a>
+                <a id="nav-demo-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 text-emerald-300 text-xs font-semibold transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Live-демо ↗</span>
+                </a>
             </nav>
 
             <!-- CTA Button & Mobile Menu Toggle -->
@@ -289,6 +293,7 @@
             <a href="#solutions" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Решения</a>
             <a href="#cases" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Кейсы</a>
             <a href="#process" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Как работаем</a>
+            <a id="mobile-demo-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/20"><span>Live-демо: «Твоё кафе»</span><span>↗</span></a>
         </div>
     </header>
 
@@ -409,6 +414,18 @@
                                 <div class="text-[11px] text-zinc-400 truncate">Касса сошлась • +14 новых гостей в базе</div>
                             </div>
                             <span class="text-[10px] text-zinc-500 ml-auto shrink-0">только что</span>
+                        </div>
+
+                        <!-- Direct Live Subdomain Links -->
+                        <div class="mt-3 pt-3 border-t border-white/[0.07] grid grid-cols-2 gap-2">
+                            <a id="hero-demo-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 text-[11px] font-semibold text-emerald-200 transition-all">
+                                <span class="truncate">📊 «Твоё кафе»</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                            <a id="hero-menuwall-link" href="https://menuwall.1neuro.ru/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 text-[11px] font-semibold text-amber-200 transition-all">
+                                <span class="truncate">📺 MenuWall</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -550,14 +567,23 @@
                     <div class="grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
                         <!-- Preview Image & Stack Pills -->
                         <div class="lg:col-span-6 space-y-3 min-w-0">
-                            <div class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b12] aspect-[16/9]">
+                            <button type="button" onclick="openInterfaceViewer(0)" class="group relative block w-full overflow-hidden rounded-2xl border border-white/[0.1] hover:border-cyan-400/40 bg-[#070b12] aspect-[16/9] text-left transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
                                 <img src="images/miniapp-showcase.webp"
                                      alt="Корпоративный сайт-каталог и Telegram Mini App"
                                      width="1344"
                                      height="756"
                                      loading="lazy"
-                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]">
-                            </div>
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-cyan-200">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                                        Нажмите — посмотреть интерфейсы
+                                    </span>
+                                    <span class="font-mono text-[10px] text-zinc-200 bg-black/55 border border-white/[0.14] px-2 py-0.5 rounded-md hidden sm:inline-block">
+                                        5 экранов
+                                    </span>
+                                </div>
+                            </button>
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">Next.js</span>
                                 <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">Payload CMS</span>
@@ -623,9 +649,16 @@
                                 Возможна облегчённая версия на статических данных без базы либо полная версия с админкой, PostgreSQL и облаком.
                             </p>
 
-                            <div class="pt-1">
-                                <button onclick="openModal('Корпоративный сайт-каталог + Mini App')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
-                                    Обсудить такой проект
+                            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                                <a id="catalog-demo-link" href="catalog-demo.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+                                    <span>Открыть мини-лендинг</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" onclick="openInterfaceViewer(0)" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-cyan-500/15 border border-white/[0.1] hover:border-cyan-400/35 text-zinc-100 font-semibold text-sm transition-all active:scale-95">
+                                    <span>Смотреть экраны</span>
+                                </button>
+                                <button type="button" onclick="openModal('Корпоративный сайт-каталог + Mini App')" class="inline-flex items-center justify-center px-3 py-2 text-xs sm:text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors">
+                                    Обсудить проект →
                                 </button>
                             </div>
                         </div>
@@ -697,20 +730,20 @@
 
                         <!-- Preview Image & Component Pills (Right on desktop, top on mobile) -->
                         <div class="lg:col-span-6 lg:order-2 order-1 space-y-3 min-w-0">
-                            <div class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b12] aspect-[16/9]">
+                            <a id="menuwall-img-link" href="https://menuwall.1neuro.ru/" target="_blank" rel="noopener noreferrer" class="group relative block overflow-hidden rounded-2xl border border-white/[0.1] hover:border-amber-400/40 bg-[#070b12] aspect-[16/9] transition-all">
                                 <img src="images/menuwall-preview.webp"
                                      alt="MenuWall — концепция ресторана с четырьмя вертикальными цифровыми экранами"
                                      width="1200"
                                      height="675"
                                      loading="lazy"
-                                     class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]">
-                                <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 py-3 flex items-center justify-between gap-2">
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 py-3 flex items-center justify-between gap-2">
                                     <span class="text-[11px] font-medium text-zinc-200">Иллюстрация сценария · 2 меню + 2 промо</span>
-                                    <span id="menuwall-host" class="font-mono text-[10px] text-zinc-300 bg-black/50 border border-white/[0.12] px-2 py-0.5 rounded-md hidden sm:inline-block">
-                                        menuwall.1neuro.ru
+                                    <span id="menuwall-host" class="font-mono text-[10px] text-amber-200 bg-black/55 border border-amber-400/25 px-2 py-0.5 rounded-md hidden sm:inline-block">
+                                        menuwall.1neuro.ru ↗
                                     </span>
                                 </div>
-                            </div>
+                            </a>
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">MenuWall Studio</span>
                                 <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-zinc-300">Android Player</span>
@@ -722,31 +755,60 @@
                     </div>
                 </article>
 
-                <!-- Live Demo Banner: Cafe Dashboard «Твоё кафе» -->
+                <!-- Live Demo Showcase Card: Cafe Dashboard «Твоё кафе» -->
                 <!-- Поддомен меняется в одной строке в <script>: const DEMO_CAFE_URL = '...' -->
-                <div class="glass rounded-2xl p-5 sm:p-6 mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-emerald-500/20 reveal">
-                    <div class="space-y-1.5 min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-medium text-emerald-300">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Live-демо
-                            </span>
-                            <span id="demo-cafe-host" class="font-mono text-[11px] text-zinc-400 bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 rounded-md">
-                                demo.1neuro.ru
-                            </span>
+                <article id="cafe-demo" class="glass rounded-3xl p-6 sm:p-8 mt-6 sm:mt-8 border border-emerald-500/25 shadow-2xl shadow-black/40 reveal">
+                    <div class="grid lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-3 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Live-демо • работает сейчас
+                                </span>
+                                <span id="demo-cafe-host" class="font-mono text-xs text-zinc-300 bg-white/[0.05] border border-white/[0.1] px-2.5 py-0.5 rounded-md">
+                                    demo.1neuro.ru
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">
+                                Дашборд учёта «Твоё кафе»
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed">
+                                Живое демо на вымышленных данных за 5 месяцев: зал, киоск самообслуживания, доставка, онлайн-сайт, сверка с банком и динамика по дням недели.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <a id="demo-cafe-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05140e] text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                                    <span>Открыть дашборд</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" onclick="openModal('Дашборды и автоматизация')" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-sm font-semibold text-zinc-200 transition-all">
+                                    Хочу такой же
+                                </button>
+                            </div>
                         </div>
-                        <h3 class="font-display text-base sm:text-lg font-semibold text-white">
-                            Дашборд учёта «Твоё кафе» <span class="font-sans text-xs font-normal text-zinc-400">(вымышленные данные)</span>
-                        </h3>
-                        <p class="text-xs sm:text-sm text-zinc-400">
-                            5 месяцев демо-статистики: зал, киоск самообслуживания, доставка, онлайн-сайт, сверка с банком и динамика по дням недели.
-                        </p>
+                        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <div class="text-[11px] text-zinc-400">Оборот (демо)</div>
+                                <div class="font-display text-lg font-bold text-white mt-1">7,08 млн ₽</div>
+                                <div class="text-[10px] text-emerald-300 mt-1">5 месяцев данных</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <div class="text-[11px] text-zinc-400">Смен в учёте</div>
+                                <div class="font-display text-lg font-bold text-white mt-1">149</div>
+                                <div class="text-[10px] text-cyan-300 mt-1">автосбор из Excel</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <div class="text-[11px] text-zinc-400">Киоск vs касса</div>
+                                <div class="font-display text-lg font-bold text-emerald-400 mt-1">+19,5%</div>
+                                <div class="text-[10px] text-zinc-400 mt-1">к среднему чеку</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <div class="text-[11px] text-zinc-400">Средний чек</div>
+                                <div class="font-display text-lg font-bold text-white mt-1">558 ₽</div>
+                                <div class="text-[10px] text-zinc-400 mt-1">12 677 чеков</div>
+                            </div>
+                        </div>
                     </div>
-                    <a id="demo-cafe-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/[0.1] hover:border-emerald-400/40 text-sm font-semibold text-white transition-all active:scale-95">
-                        <span>Открыть демо</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
+                </article>
             </div>
         </section>
 
@@ -818,7 +880,45 @@
     </footer>
 
     <!-- 7. INTERACTIVE MODAL «ОБСУДИТЬ ЗАДАЧУ» -->
-    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <!-- INTERFACE VIEWER LIGHTBOX MODAL (Interactive 5-screen preview) -->
+    <div id="interface-viewer-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="glass rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col border border-cyan-400/25 shadow-2xl overflow-hidden" style="background: rgba(8,13,24,0.96);">
+            <!-- Top Bar -->
+            <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">Интерактивный просмотр · 5 экранов</div>
+                    <h3 id="iv-title" class="font-display text-base sm:text-lg font-semibold text-white truncate mt-0.5">Каталог с фильтрами</h3>
+                </div>
+                <button type="button" onclick="closeInterfaceViewer()" aria-label="Закрыть" class="shrink-0 w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300 hover:text-white flex items-center justify-center text-xl leading-none transition-colors">×</button>
+            </div>
+
+            <!-- Screen Pills -->
+            <div id="iv-pills" class="px-5 pt-3 flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-white/[0.06]"></div>
+
+            <!-- Stage -->
+            <div id="iv-stage" class="p-5 sm:p-7 overflow-y-auto flex-1 min-h-[280px]"></div>
+
+            <!-- Footer Navigation -->
+            <div class="px-5 py-4 border-t border-white/[0.08] bg-black/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="stepInterfaceViewer(-1)" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">← Назад</button>
+                    <span id="iv-counter" class="font-mono text-xs text-cyan-300 px-2">1 / 5</span>
+                    <button type="button" onclick="stepInterfaceViewer(1)" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">Вперёд →</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a id="iv-full-link" href="catalog-demo.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all">
+                        <span>Открыть живой мини-лендинг</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button" onclick="closeInterfaceViewer(); openModal('Корпоративный сайт-каталог + Mini App');" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 transition-all">
+                        Заказать такой
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="relative w-full max-w-md rounded-2xl bg-[#0f1117] border border-white/[0.12] p-6 sm:p-7 shadow-2xl">
             <!-- Close Button -->
             <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors">
@@ -1029,23 +1129,34 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // --- 0. Ссылки на проекты (меняются в двух строках) ---
+        // --- 0. Ссылки на проекты (меняются в трёх строках) ---
         const DEMO_CAFE_URL = 'https://demo.1neuro.ru';
         const MENUWALL_URL = 'https://menuwall.1neuro.ru/';
+        const CATALOG_DEMO_URL = 'catalog-demo.html';
         (function syncProjectLinks() {
-            const bindings = [
-                { url: DEMO_CAFE_URL, linkId: 'demo-cafe-link', hostId: 'demo-cafe-host' },
-                { url: MENUWALL_URL, linkId: 'menuwall-link', hostId: 'menuwall-host' }
+            ['demo-cafe-link', 'nav-demo-link', 'mobile-demo-link', 'hero-demo-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = DEMO_CAFE_URL;
+            });
+            ['menuwall-link', 'menuwall-img-link', 'hero-menuwall-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = MENUWALL_URL;
+            });
+            ['catalog-demo-link', 'iv-full-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = CATALOG_DEMO_URL;
+            });
+            const hostBindings = [
+                { url: DEMO_CAFE_URL, hostId: 'demo-cafe-host', suffix: '' },
+                { url: MENUWALL_URL, hostId: 'menuwall-host', suffix: ' ↗' }
             ];
-            bindings.forEach(({ url, linkId, hostId }) => {
-                const linkEl = document.getElementById(linkId);
+            hostBindings.forEach(({ url, hostId, suffix }) => {
                 const hostEl = document.getElementById(hostId);
-                if (linkEl) linkEl.href = url;
                 if (hostEl) {
                     try {
-                        hostEl.textContent = new URL(url).hostname;
+                        hostEl.textContent = new URL(url).hostname + suffix;
                     } catch (_) {
-                        hostEl.textContent = url;
+                        hostEl.textContent = url + suffix;
                     }
                 }
             });
@@ -1561,6 +1672,182 @@
             resizeCanvas();
             animateStars();
         })();
+
+        // --- 6. Interface Viewer Lightbox (5 screens preview for Catalog + Mini App) ---
+        const IV_SCREENS = [
+            {
+                pill: '1. Каталог',
+                title: 'Каталог с фильтрами и карточками («НордТех»)',
+                hash: '#catalog',
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-xs font-semibold text-cyan-200">Все (6)</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400">Конвейеры</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400">Сортировка</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400">Стеллажи</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-400">Автоматика</span>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            ${[
+                                ['NT-RL200', 'Роликовый конвейер', 'В наличии', '189 000 ₽', 'emerald'],
+                                ['NT-VS90', 'Арка 3D-сканирования', 'В наличии', '420 000 ₽', 'emerald'],
+                                ['NT-PLC80', 'Шкаф АСУ / HMI', 'Под заказ', '295 000 ₽', 'amber']
+                            ].map(([sku, name, st, price, col]) => `
+                                <div class="p-3.5 rounded-2xl bg-[#050912] border border-white/[0.1] space-y-2.5">
+                                    <div class="aspect-[16/9] rounded-xl bg-gradient-to-br from-cyan-500/15 via-slate-900 to-indigo-500/20 border border-white/[0.08] flex items-center justify-center font-mono text-xs text-cyan-300">${sku}</div>
+                                    <div class="text-xs font-semibold text-white">${name}</div>
+                                    <div class="flex items-center justify-between text-[11px]">
+                                        <span class="text-${col}-300">● ${st}</span>
+                                        <span class="font-bold text-white">${price}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p class="text-xs text-zinc-400">Полный интерактивный каталог с карточками, ТТХ и фильтрацией открывается в отдельном мини-лендинге <code class="text-cyan-300">catalog-demo.html</code>.</p>
+                    </div>`
+            },
+            {
+                pill: '2. Схема линии',
+                title: 'Интерактивная схема узлов с анимацией',
+                hash: '#scheme',
+                render: () => `
+                    <div class="space-y-4">
+                        <div class="rounded-2xl bg-[#050912] border border-cyan-400/20 p-5">
+                            <div class="grid grid-cols-5 gap-2 items-center text-center">
+                                ${['01 Приёмка', '02 Сканер', '03 Конвейер', '04 Отвод', '05 Шкаф АСУ'].map((s, i) => `
+                                    <div class="p-3 rounded-xl border ${i === 1 ? 'bg-cyan-500/15 border-cyan-400/45 text-white' : 'bg-white/[0.03] border-white/[0.08] text-zinc-300'}">
+                                        <div class="font-mono text-[10px] ${i === 1 ? 'text-cyan-300' : 'text-zinc-500'}">ЭТАП</div>
+                                        <div class="text-xs font-semibold mt-1">${s}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="mt-4 h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                                <div class="h-full w-2/5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400">В мини-лендинге по схеме едут короба, лазерная арка сканирует груз, а клик по любому узлу меняет характеристики снизу.</p>
+                    </div>`
+            },
+            {
+                pill: '3. Mini App',
+                title: 'Мобильный формат Telegram Mini App',
+                hash: '#miniapp',
+                render: () => `
+                    <div class="grid sm:grid-cols-12 gap-6 items-center">
+                        <div class="sm:col-span-5 flex justify-center">
+                            <div class="w-[210px] rounded-[28px] bg-[#050912] border-4 border-zinc-700 p-3 space-y-2.5">
+                                <div class="text-center text-[10px] text-cyan-300 font-semibold border-b border-white/[0.08] pb-1.5">НордТех • mini app</div>
+                                <div class="p-2.5 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/20 text-[11px] font-semibold text-white">Модульные конвейеры</div>
+                                <div class="grid grid-cols-2 gap-1.5 text-[10px] text-center">
+                                    <div class="p-2 rounded-lg bg-white/[0.04] text-zinc-200">6 модулей</div>
+                                    <div class="p-2 rounded-lg bg-white/[0.04] text-emerald-300">КП за 48 ч</div>
+                                </div>
+                                <div class="grid grid-cols-5 gap-1 pt-2 border-t border-white/[0.08] text-[9px] text-center text-zinc-400">
+                                    <span class="text-cyan-300">⌂</span><span>▦</span><span>◈</span><span>≡</span><span>✉</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-7 space-y-2.5 text-sm text-zinc-300">
+                            <div class="font-semibold text-white">Единый интерфейс для браузера и Telegram</div>
+                            <p class="text-xs text-zinc-400 leading-relaxed">Внизу закреплена панель на 5 вкладок («Главная», «Каталог», «Схема», «Прайс», «Заявка»). Открывается внутри мессенджера без установки из магазинов приложений.</p>
+                            <p class="text-xs text-cyan-300">Внутри живого мини-лендинга по телефону можно реально кликать →</p>
+                        </div>
+                    </div>`
+            },
+            {
+                pill: '4. Прайс A4',
+                title: 'Печатный прайс-лист формата A4',
+                hash: '#price',
+                render: () => `
+                    <div class="space-y-3">
+                        <div class="rounded-xl bg-white text-slate-900 p-5 text-xs space-y-3 max-w-xl mx-auto shadow-xl">
+                            <div class="flex justify-between border-b-2 border-slate-900 pb-2">
+                                <span class="font-bold text-sm">НордТех · Прайс-лист</span>
+                                <span class="text-slate-500">Демо-версия A4</span>
+                            </div>
+                            <div class="space-y-1.5 divide-y divide-slate-200">
+                                <div class="pt-1 flex justify-between"><span>NT-RL200 · Роликовый конвейер</span><span class="font-bold">189 000 ₽</span></div>
+                                <div class="pt-1.5 flex justify-between"><span>NT-VS90 · Арка 3D-сканирования</span><span class="font-bold">420 000 ₽</span></div>
+                                <div class="pt-1.5 flex justify-between"><span>NT-SR400 · Модульный стеллаж</span><span class="font-bold">64 000 ₽</span></div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400 text-center">Кнопка «Распечатать / PDF» убирает всё лишнее и выводит на лист только чистый белый бланк.</p>
+                    </div>`
+            },
+            {
+                pill: '5. Админка CMS',
+                title: 'Админ-панель на русском языке',
+                hash: '#admin',
+                render: () => `
+                    <div class="space-y-3">
+                        <div class="rounded-2xl bg-[#050912] border border-white/[0.1] overflow-hidden text-xs">
+                            <div class="px-4 py-2 bg-white/[0.04] border-b border-white/[0.08] font-mono text-[11px] text-zinc-400">cms / collections / equipment</div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+                                    <span class="text-white">NT-RL200 · Конвейер RL-200</span>
+                                    <span class="text-emerald-300 font-semibold">В наличии · 189 000 ₽</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/25">
+                                    <span class="text-white">NT-DV320 · Модуль отвода DV-320</span>
+                                    <span class="text-amber-300 font-semibold">Под заказ · Изменить</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400">В мини-лендинге можно отредактировать любую цену или статус прямо в браузере и увидеть, как мгновенно обновятся каталог и прайс A4.</p>
+                    </div>`
+            }
+        ];
+
+        let ivIndex = 0;
+        const ivModal = document.getElementById('interface-viewer-modal');
+
+        function renderInterfaceViewer() {
+            const s = IV_SCREENS[ivIndex];
+            document.getElementById('iv-title').textContent = s.title;
+            document.getElementById('iv-counter').textContent = `${ivIndex + 1} / ${IV_SCREENS.length}`;
+            document.getElementById('iv-full-link').href = CATALOG_DEMO_URL + s.hash;
+            document.getElementById('iv-stage').innerHTML = s.render();
+            document.getElementById('iv-pills').innerHTML = IV_SCREENS.map((item, i) => `
+                <button type="button" onclick="openInterfaceViewer(${i})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${i === ivIndex ? 'bg-cyan-500/20 border-cyan-400/40 text-cyan-200' : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white'}">${item.pill}</button>
+            `).join('');
+        }
+
+        function openInterfaceViewer(index = 0) {
+            ivIndex = (index + IV_SCREENS.length) % IV_SCREENS.length;
+            renderInterfaceViewer();
+            ivModal.classList.remove('hidden');
+            ivModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeInterfaceViewer() {
+            ivModal.classList.add('hidden');
+            ivModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        function stepInterfaceViewer(delta) {
+            ivIndex = (ivIndex + delta + IV_SCREENS.length) % IV_SCREENS.length;
+            renderInterfaceViewer();
+        }
+        ivModal.addEventListener('click', e => {
+            if (e.target === ivModal) closeInterfaceViewer();
+        });
+        document.addEventListener('keydown', e => {
+            if (!ivModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeInterfaceViewer();
+                if (e.key === 'ArrowRight') stepInterfaceViewer(1);
+                if (e.key === 'ArrowLeft') stepInterfaceViewer(-1);
+            }
+        });
+
+        // Auto-open contact modal if redirected from catalog-demo.html
+        try {
+            const pending = sessionStorage.getItem('open_modal_service');
+            if (pending) {
+                sessionStorage.removeItem('open_modal_service');
+                setTimeout(() => openModal(pending), 350);
+            }
+        } catch (_) {}
     </script>
 </body>
 </html>
