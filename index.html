@@ -115,45 +115,40 @@
             animation: pulse-slow 8s ease-in-out infinite;
         }
 
-        /* --- Interactive Draggable Neuro-Stickers Styles --- */
+        /* --- Single Interactive Draggable Robot Widget & MAX Feedback Popover --- */
         .neuro-sticker {
             position: fixed;
-            z-index: 45;
+            z-index: 48;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
-            cursor: grab;
+            cursor: pointer;
             will-change: transform, left, top;
             transition: filter 0.25s ease, opacity 0.3s ease;
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6));
         }
 
         .neuro-sticker:hover {
-            filter: drop-shadow(0 0 22px rgba(99, 102, 241, 0.55));
+            filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.55));
         }
 
         .neuro-sticker.dragging {
             cursor: grabbing;
             z-index: 60;
-            filter: drop-shadow(0 0 32px rgba(34, 211, 238, 0.75));
+            filter: drop-shadow(0 0 32px rgba(34, 211, 238, 0.78));
         }
 
         .sticker-float {
             animation: sticker-bob 4.2s ease-in-out infinite;
         }
 
-        .sticker-float-alt {
-            animation: sticker-bob 5s ease-in-out infinite reverse;
-        }
-
-        .neuro-sticker.dragging .sticker-float,
-        .neuro-sticker.dragging .sticker-float-alt {
+        .neuro-sticker.dragging .sticker-float {
             animation-play-state: paused;
         }
 
         @keyframes sticker-bob {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-9px); }
+            50% { transform: translateY(-7px); }
         }
 
         @keyframes bot-blink {
@@ -180,64 +175,73 @@
             animation: bot-wave 2.4s ease-in-out infinite;
         }
 
-        @keyframes orbit-spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .orb-ring-1 {
-            transform-origin: 50px 50px;
-            animation: orbit-spin 9s linear infinite;
-        }
-
-        .orb-ring-2 {
-            transform-origin: 50px 50px;
-            animation: orbit-spin 6s linear infinite reverse;
-        }
-
-        .neuro-sticker:hover .orb-ring-1,
-        .neuro-sticker.dragging .orb-ring-1 {
-            animation-duration: 2.2s;
-        }
-
-        .neuro-sticker:hover .orb-ring-2,
-        .neuro-sticker.dragging .orb-ring-2 {
-            animation-duration: 1.5s;
-        }
-
-        @keyframes spark-pulse {
-            0%, 100% { opacity: 0.35; transform: scale(0.85); }
-            50% { opacity: 1; transform: scale(1.2); }
-        }
-
-        .chip-spark {
-            transform-origin: center;
-            transform-box: fill-box;
-            animation: spark-pulse 1.8s ease-in-out infinite;
-        }
-
-        .sticker-tooltip {
+        .bot-bubble {
             position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(6px);
+            right: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%) translateX(8px);
             white-space: nowrap;
-            padding: 6px 12px;
-            border-radius: 10px;
-            background: rgba(15, 17, 23, 0.92);
-            border: 1px solid rgba(99, 102, 241, 0.45);
-            color: #e0e7ff;
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: rgba(12, 18, 32, 0.94);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            color: #f4f4f5;
+            font-size: 12px;
             font-weight: 500;
-            pointer-events: none;
             opacity: 0;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
 
-        .sticker-tooltip.visible {
+        .bot-bubble.flip-right {
+            right: auto;
+            left: calc(100% + 10px);
+            transform: translateY(-50%) translateX(-8px);
+        }
+
+        .bot-bubble.visible {
             opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        #bot-chat-popover {
+            position: fixed;
+            z-index: 65;
+            width: 400px;
+            max-width: calc(100vw - 24px);
+            max-height: calc(100vh - 32px);
+            display: flex;
+            flex-direction: column;
+            background: rgba(10, 15, 28, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        #bot-chat-popover.hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 639px) {
+            .bot-bubble {
+                display: none;
+            }
+            #bot-chat-popover {
+                left: 10px !important;
+                right: 10px !important;
+                bottom: 10px !important;
+                top: auto !important;
+                width: auto !important;
+                max-width: none !important;
+                max-height: 82vh !important;
+            }
         }
     </style>
 </head>
@@ -269,6 +273,7 @@
                 <a href="#solutions" class="hover:text-white transition-colors">Решения</a>
                 <a href="#cases" class="hover:text-white transition-colors">Кейсы</a>
                 <a href="#process" class="hover:text-white transition-colors">Как работаем</a>
+                <a href="#contact" class="hover:text-white transition-colors">Оставить заявку</a>
                 <a id="nav-demo-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/25 text-emerald-300 text-xs font-semibold transition-all">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>Live-демо ↗</span>
@@ -293,6 +298,7 @@
             <a href="#solutions" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Решения</a>
             <a href="#cases" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Кейсы</a>
             <a href="#process" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Как работаем</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-white/[0.05] hover:text-white">Оставить заявку</a>
             <a id="mobile-demo-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/20"><span>Live-демо: «Твоё кафе»</span><span>↗</span></a>
         </div>
     </header>
@@ -332,7 +338,7 @@
 
                     <!-- Interactive Stickers Hint Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-xs text-indigo-200/90">
-                        <span>✨ Попробуй потаскать нейро-стикеры мышкой по экрану!</span>
+                        <span>🤖 Есть вопрос? Нажми на робота в углу — откроется простая форма для контакта (его можно и перетаскивать!)</span>
                     </div>
 
                     <!-- Quick Trust Metrics -->
@@ -853,6 +859,58 @@
                 </div>
             </div>
         </section>
+
+        <!-- 6. SIMPLE FEEDBACK FORM SECTION (Yandex Forms, no backend needed) -->
+        <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Обратная связь</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white mt-2">Оставьте контакт — обсудим задачу</h2>
+                    <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+                        Заполните короткую форму — заявка сразу попадёт в таблицу ответов и на почту. Отвечу в ближайшее время.
+                    </p>
+                </div>
+
+                <div class="glass rounded-3xl p-4 sm:p-6 border border-cyan-400/20 shadow-2xl shadow-black/40 reveal">
+                    <!-- Embedded Yandex Form container -->
+                    <div id="inline-form-container" class="space-y-3">
+                        <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1117]">
+                            <iframe id="inline-yandex-iframe"
+                                    title="Форма обратной связи 1Neuro"
+                                    src="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/?iframe=1&theme=dark"
+                                    data-loaded-src="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/?iframe=1&theme=dark"
+                                    width="100%"
+                                    height="640"
+                                    frameborder="0"
+                                    loading="lazy"
+                                    class="block w-full bg-[#0d1117]"></iframe>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-400">
+                            <span>Нажимая «Отправить», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политикой обработки ПДн</a>.</span>
+                            <a id="inline-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-cyan-200 font-medium hover:underline">Открыть форму в новой вкладке ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder shown only if YANDEX_FORM_URL is cleared -->
+                    <div id="inline-form-placeholder" class="hidden p-6 sm:p-8 text-center space-y-4">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-xl">📝</div>
+                        <div class="space-y-1.5 max-w-lg mx-auto">
+                            <h3 class="font-display text-base sm:text-lg font-semibold text-white">Осталось вставить ссылку на Яндекс Форму</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                                В файле <code class="font-mono text-cyan-300 bg-white/[0.05] px-1.5 py-0.5 rounded">index.html</code> вставьте вашу ссылку в строку
+                                <code class="font-mono text-cyan-300 bg-white/[0.05] px-1.5 py-0.5 rounded">const YANDEX_FORM_URL = '...'</code> —
+                                и здесь, в окне «Обсудить задачу» и у робота сразу появится готовая тёмная форма.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                            <a id="inline-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs sm:text-sm font-semibold text-white transition-all">
+                                Перейти в MAX ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- 6. FOOTER -->
@@ -871,7 +929,7 @@
                     <svg class="w-4 h-4 fill-current text-cyan-400" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                     Канал в Telegram
                 </a>
-                <a href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-white transition-all">
+                <a id="footer-max-link" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-medium text-white transition-all">
                     <span class="w-4 h-4 rounded-md bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-[10px] font-bold text-white">M</span>
                     Канал в Max
                 </a>
@@ -918,221 +976,200 @@
         </div>
     </div>
 
-    <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="relative w-full max-w-md rounded-2xl bg-[#0f1117] border border-white/[0.12] p-6 sm:p-7 shadow-2xl">
-            <!-- Close Button -->
-            <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-
-            <!-- Form View -->
-            <div id="modal-form-view">
-                <h3 class="font-display text-xl font-semibold text-white">Обсудить задачу</h3>
-                <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 mb-5">
-                    Оставьте контакт в Telegram — ответим в течение часа и прикинем сроки.
-                </p>
-
-                <form id="lead-form" class="space-y-4">
-                    <div>
-                        <label for="service-select" class="block text-xs font-medium text-zinc-300 mb-1.5">Интересующее решение</label>
-                        <select id="service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151821] border border-white/[0.1] text-sm text-white focus:outline-none focus:border-indigo-400">
-                            <option value="" class="bg-[#0f1117] text-zinc-300">Не выбрано — нужна консультация</option>
-                            <option value="Telegram Mini Apps и боты" class="bg-[#0f1117] text-white">Telegram Mini Apps и боты</option>
-                            <option value="Корпоративный сайт-каталог + Mini App" class="bg-[#0f1117] text-white">Корпоративный сайт-каталог + Mini App</option>
-                            <option value="Дашборды и автоматизация" class="bg-[#0f1117] text-white">Дашборды и автоматизация</option>
-                            <option value="ИИ-контент и медиа" class="bg-[#0f1117] text-white">ИИ-контент и медиа</option>
-                            <option value="Экраны и киоски" class="bg-[#0f1117] text-white">Экраны и киоски</option>
-                            <option value="MenuWall — пилот / партнёрство" class="bg-[#0f1117] text-white">MenuWall — пилот / партнёрство</option>
-                            <option value="Партнёрство / Предложение по домену 1neuro.ru" class="bg-[#0f1117] text-white">Партнёрство / Предложение по домену 1neuro.ru</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="tg-input" class="block text-xs font-medium text-zinc-300 mb-1.5">Ваш Telegram или телефон</label>
-                        <input id="tg-input" type="text" required placeholder="@username или +7 999 000-00-00" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400">
-                    </div>
-
-                    <div>
-                        <label for="task-input" class="block text-xs font-medium text-zinc-300 mb-1.5">Кратко о задаче</label>
-                        <textarea id="task-input" rows="3" required placeholder="Например: нужен Telegram Mini App с кэшбэком для кофейни..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
-                        Отправить заявку
-                    </button>
-                </form>
-            </div>
-
-            <!-- Success View -->
-            <div id="modal-success-view" class="hidden text-center py-4">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-2xl bg-[#0d1117] border border-white/[0.12] shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-4 border-b border-white/[0.08] flex items-start justify-between gap-3 bg-[#0f131c]">
+                <div class="min-w-0">
+                    <h3 class="font-display text-lg sm:text-xl font-semibold text-white">Обсудить задачу</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Оставьте контакт в форме — заявка попадёт в таблицу и на почту.</p>
+                    <div id="modal-topic-badge" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/25 text-[11px] font-medium text-cyan-200"></div>
                 </div>
-                <h3 class="font-display text-xl font-semibold text-white">Заявка принята!</h3>
-                <p class="text-sm text-zinc-400 mt-2 mb-6">
-                    Мы уже получили детали и скоро напишем вам в Telegram <span id="submitted-tg" class="text-cyan-300 font-medium"></span>.
-                </p>
-                <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-medium text-sm transition-all">
-                    Отлично, закрыть
+                <button type="button" onclick="closeModal()" aria-label="Закрыть" class="shrink-0 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-        </div>
-    </div>
 
-    <!-- 8. INTERACTIVE DRAGGABLE NEURO-STICKERS LAYER -->
-    <div id="stickers-layer">
-        <!-- Sticker 1: Мини-робот (1NeuroBot) -->
-        <div id="sticker-bot" class="neuro-sticker w-20 h-20 sm:w-24 sm:h-24" data-phrases="Запускаю 1Neuro...|Куда мы летим?|Сделаю Mini App!|Бип-буп, всё автоматизируем!">
-            <div class="sticker-tooltip">Запускаю нейросеть...</div>
-            <div class="sticker-float w-full h-full">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#312e81"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
-                        </linearGradient>
-                        <linearGradient id="botCyan" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#22d3ee"/>
-                            <stop offset="100%" stop-color="#818cf8"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Antenna -->
-                    <line x1="50" y1="22" x2="50" y2="10" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="50" cy="8" r="4.5" fill="#22d3ee" class="animate-pulse"/>
-                    <!-- Waving Left Hand -->
-                    <g class="bot-hand">
-                        <path d="M22 58 Q10 48 13 38" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
-                        <circle cx="13" cy="36" r="4" fill="#22d3ee"/>
-                    </g>
-                    <!-- Right Hand -->
-                    <path d="M78 58 Q88 64 85 72" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
-                    <!-- Head / Body -->
-                    <rect x="22" y="22" width="56" height="44" rx="16" fill="url(#botBody)" stroke="url(#botCyan)" stroke-width="2.5"/>
-                    <!-- Visor -->
-                    <rect x="30" y="32" width="40" height="22" rx="9" fill="#07090F" stroke="rgba(34,211,238,0.4)" stroke-width="1.5"/>
-                    <!-- Blinking LED Eyes -->
-                    <rect x="37" y="39" width="8" height="8" rx="4" fill="#22d3ee" class="bot-eye"/>
-                    <rect x="55" y="39" width="8" height="8" rx="4" fill="#22d3ee" class="bot-eye"/>
-                    <!-- Lower Thruster Body -->
-                    <path d="M35 68 L65 68 L58 84 Q50 88 42 84 Z" fill="url(#botBody)" stroke="#6366f1" stroke-width="2"/>
-                    <!-- Thruster Glow -->
-                    <ellipse cx="50" cy="90" rx="9" ry="3.5" fill="#22d3ee" opacity="0.55" class="animate-pulse"/>
-                </svg>
-            </div>
-        </div>
+            <!-- Body -->
+            <div class="overflow-y-auto flex-1 p-4 sm:p-5">
+                <div id="modal-form-container" class="hidden space-y-3">
+                    <div class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]">
+                        <iframe id="modal-yandex-iframe"
+                                title="Форма обратной связи 1Neuro"
+                                src="about:blank"
+                                width="100%"
+                                height="580"
+                                frameborder="0"
+                                loading="lazy"
+                                class="block w-full bg-[#0d1117]"></iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+                        <span>Данные защищены (<a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политика ПДн</a>).</span>
+                        <a id="modal-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-medium">Открыть отдельно ↗</a>
+                    </div>
+                </div>
 
-        <!-- Sticker 2: Нейро-ядро (Neural Orb) -->
-        <div id="sticker-orb" class="neuro-sticker w-20 h-20 sm:w-24 sm:h-24" data-phrases="Нейроны на максимуме!|Считаю метрики...|Глубокое обучение ⚡">
-            <div class="sticker-tooltip">Нейроны на максимуме!</div>
-            <div class="sticker-float-alt w-full h-full">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <radialGradient id="orbCore" cx="40%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#67e8f9"/>
-                            <stop offset="45%" stop-color="#6366f1"/>
-                            <stop offset="100%" stop-color="#1e1b4b"/>
-                        </radialGradient>
-                    </defs>
-                    <!-- Orbital Ring 1 -->
-                    <g class="orb-ring-1">
-                        <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4" opacity="0.85"/>
-                        <circle cx="92" cy="50" r="3.5" fill="#67e8f9"/>
-                    </g>
-                    <!-- Orbital Ring 2 -->
-                    <g class="orb-ring-2">
-                        <ellipse cx="50" cy="50" rx="18" ry="42" fill="none" stroke="#a855f7" stroke-width="2" opacity="0.8"/>
-                        <circle cx="50" cy="8" r="3.5" fill="#c084fc"/>
-                    </g>
-                    <!-- Core Sphere -->
-                    <circle cx="50" cy="50" r="22" fill="url(#orbCore)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-                    <!-- Synaptic Nodes -->
-                    <circle cx="43" cy="45" r="2.5" fill="#ffffff" class="animate-pulse"/>
-                    <circle cx="58" cy="48" r="2" fill="#a5f3fc" class="animate-pulse"/>
-                    <circle cx="49" cy="58" r="2.5" fill="#e0e7ff" class="animate-pulse"/>
-                    <line x1="43" y1="45" x2="58" y2="48" stroke="#ffffff" stroke-width="1" opacity="0.6"/>
-                    <line x1="43" y1="45" x2="49" y2="58" stroke="#ffffff" stroke-width="1" opacity="0.6"/>
-                    <line x1="58" y1="48" x2="49" y2="58" stroke="#ffffff" stroke-width="1" opacity="0.6"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Sticker 3: ИИ-Дрон с глазом (Eye-Tracker Drone) -->
-        <div id="sticker-drone" class="neuro-sticker w-20 h-20 sm:w-24 sm:h-24" data-phrases="Я слежу за курсором 👀|Сканирую задачу...|О, интересный клик!">
-            <div class="sticker-tooltip">Я слежу за курсором 👀</div>
-            <div class="sticker-float w-full h-full">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="droneShell" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#1e293b"/>
-                            <stop offset="100%" stop-color="#09090b"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Side Wings -->
-                    <path d="M16 42 L6 36 L6 64 L16 58 Z" fill="#4f46e5" stroke="#22d3ee" stroke-width="1.5"/>
-                    <path d="M84 42 L94 36 L94 64 L84 58 Z" fill="#4f46e5" stroke="#22d3ee" stroke-width="1.5"/>
-                    <!-- Main Drone Shell -->
-                    <circle cx="50" cy="50" r="32" fill="url(#droneShell)" stroke="#6366f1" stroke-width="2.5"/>
-                    <circle cx="50" cy="50" r="25" fill="none" stroke="rgba(34,211,238,0.25)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <!-- Eye Socket -->
-                    <circle cx="50" cy="50" r="17" fill="#07090F" stroke="#22d3ee" stroke-width="2"/>
-                    <!-- Moving Pupil Group (controlled via JS) -->
-                    <g id="drone-pupil">
-                        <circle cx="50" cy="50" r="8" fill="#22d3ee" opacity="0.35"/>
-                        <circle cx="50" cy="50" r="5" fill="#22d3ee"/>
-                        <circle cx="52" cy="48" r="1.8" fill="#ffffff"/>
-                    </g>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Sticker 4: Квантовый чип (AI Spark Chip) -->
-        <div id="sticker-chip" class="neuro-sticker w-20 h-20 sm:w-24 sm:h-24" data-phrases="Ускоряем бизнес x10!|Квантовый рендер...|Ток пошёл ⚡">
-            <div class="sticker-tooltip">Ускоряем бизнес x10!</div>
-            <div class="sticker-float-alt w-full h-full">
-                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                    <defs>
-                        <linearGradient id="chipBg" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#1e1b4b"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Chip Pins -->
-                    <g stroke="#22d3ee" stroke-width="3" stroke-linecap="round">
-                        <line x1="34" y1="14" x2="34" y2="24"/><line x1="50" y1="14" x2="50" y2="24"/><line x1="66" y1="14" x2="66" y2="24"/>
-                        <line x1="34" y1="76" x2="34" y2="86"/><line x1="50" y1="76" x2="50" y2="86"/><line x1="66" y1="76" x2="66" y2="86"/>
-                        <line x1="14" y1="34" x2="24" y2="34"/><line x1="14" y1="50" x2="24" y2="50"/><line x1="14" y1="66" x2="24" y2="66"/>
-                        <line x1="76" y1="34" x2="86" y2="34"/><line x1="76" y1="50" x2="86" y2="50"/><line x1="76" y1="66" x2="86" y2="66"/>
-                    </g>
-                    <!-- Main Processor Square -->
-                    <rect x="24" y="24" width="52" height="52" rx="12" fill="url(#chipBg)" stroke="#818cf8" stroke-width="2.5"/>
-                    <rect x="33" y="33" width="34" height="34" rx="7" fill="#07090F" stroke="rgba(34,211,238,0.5)" stroke-width="1.5"/>
-                    <!-- AI Text -->
-                    <text x="50" y="55" text-anchor="middle" fill="#67e8f9" font-family="Unbounded, sans-serif" font-size="14" font-weight="700">AI</text>
-                    <!-- Floating Sparks -->
-                    <path d="M84 14 L87 20 L93 22 L87 24 L84 30 L81 24 L75 22 L81 20 Z" fill="#34d399" class="chip-spark"/>
-                    <path d="M16 74 L18 78 L22 80 L18 82 L16 86 L14 82 L10 80 L14 78 Z" fill="#22d3ee" class="chip-spark" style="animation-delay: 0.7s;"/>
-                </svg>
+                <div id="modal-form-placeholder" class="py-8 px-4 text-center space-y-3">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-lg">📝</div>
+                    <div class="text-sm font-semibold text-white">Ссылка на форму ещё не указана</div>
+                    <p class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+                        Вставьте адрес вашей Яндекс Формы в строку <code class="font-mono text-cyan-300">const YANDEX_FORM_URL = '...'</code> в начале скрипта <code class="font-mono text-cyan-300">index.html</code>.
+                    </p>
+                    <a id="modal-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">
+                        Написать в MAX ↗
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Floating Sticker Control Pill (Bottom-Right) -->
-    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-1.5 p-1.5 rounded-2xl glass shadow-xl shadow-black/50">
-        <button onclick="resetStickers()" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/[0.08] transition-all active:scale-95">
-            Сбросить стикеры
-        </button>
-        <div class="w-px h-4 bg-white/[0.1]"></div>
-        <button id="toggle-stickers-btn" onclick="toggleStickers()" class="px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-cyan-300 hover:text-cyan-200 hover:bg-white/[0.08] transition-all active:scale-95">
-            Скрыть стикеры
-        </button>
+    <!-- 8. SINGLE DRAGGABLE & CLICKABLE ROBOT WIDGET → YANDEX FORM -->
+    <div id="sticker-bot" class="neuro-sticker w-16 h-16 sm:w-20 sm:h-20" role="button" tabindex="0" aria-label="Открыть форму обратной связи" aria-expanded="false">
+        <div id="bot-bubble" class="bot-bubble" role="status">
+            <span>Есть вопрос? Напишите мне</span>
+            <button type="button" id="bot-bubble-close" aria-label="Скрыть подсказку" class="text-zinc-400 hover:text-white leading-none text-sm pl-1">×</button>
+        </div>
+        <div class="sticker-float relative w-full h-full">
+            <!-- Online status indicator -->
+            <span class="absolute top-1 right-1 z-10 flex h-3.5 w-3.5" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-3.5 w-3.5 rounded-full bg-emerald-400 border-2 border-[#050816]"></span>
+            </span>
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible pointer-events-none">
+                <defs>
+                    <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#312e81"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                    <linearGradient id="botCyan" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#22d3ee"/>
+                        <stop offset="100%" stop-color="#818cf8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Antenna -->
+                <line x1="50" y1="22" x2="50" y2="10" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="50" cy="8" r="4.5" fill="#22d3ee" class="animate-pulse"/>
+                <!-- Waving Left Hand -->
+                <g class="bot-hand">
+                    <path d="M22 58 Q10 48 13 38" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="13" cy="36" r="4" fill="#22d3ee"/>
+                </g>
+                <!-- Right Hand -->
+                <path d="M78 58 Q88 64 85 72" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>
+                <!-- Head / Body -->
+                <rect x="22" y="22" width="56" height="44" rx="16" fill="url(#botBody)" stroke="url(#botCyan)" stroke-width="2.5"/>
+                <!-- Visor -->
+                <rect x="30" y="32" width="40" height="22" rx="9" fill="#07090F" stroke="rgba(34,211,238,0.4)" stroke-width="1.5"/>
+                <!-- Blinking LED Eyes -->
+                <rect x="37" y="39" width="8" height="8" rx="4" fill="#22d3ee" class="bot-eye"/>
+                <rect x="55" y="39" width="8" height="8" rx="4" fill="#22d3ee" class="bot-eye"/>
+                <!-- Lower Thruster Body -->
+                <path d="M35 68 L65 68 L58 84 Q50 88 42 84 Z" fill="url(#botBody)" stroke="#6366f1" stroke-width="2"/>
+                <!-- Thruster Glow -->
+                <ellipse cx="50" cy="90" rx="9" ry="3.5" fill="#22d3ee" opacity="0.55" class="animate-pulse"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Compact Floating Feedback Popover (Yandex Forms, no backend needed) -->
+    <div id="bot-chat-popover" class="hidden overflow-hidden" role="dialog" aria-label="Форма обратной связи">
+        <!-- Popover Header -->
+        <div class="px-4 py-3 border-b border-white/[0.08] bg-gradient-to-r from-indigo-500/15 via-transparent to-cyan-500/10 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0 text-sm">🤖</div>
+                <div class="min-w-0">
+                    <div class="text-xs font-semibold text-white truncate">Есть вопрос? Оставьте контакт</div>
+                    <div class="text-[10px] text-emerald-300 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span>Заявка придёт на почту и в таблицу</span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="bot-popover-close" aria-label="Закрыть окно" class="shrink-0 w-7 h-7 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center text-lg leading-none transition-colors">×</button>
+        </div>
+
+        <!-- Popover Body -->
+        <div class="p-3 overflow-y-auto flex-1 bg-[#0d1117]">
+            <div id="bot-form-container" class="hidden space-y-2">
+                <div class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]">
+                    <iframe id="bot-yandex-iframe"
+                            title="Быстрая заявка 1Neuro"
+                            src="about:blank"
+                            width="100%"
+                            height="460"
+                            frameborder="0"
+                            loading="lazy"
+                            class="block w-full bg-[#0d1117]"></iframe>
+                </div>
+                <div class="flex items-center justify-between gap-2 px-1 text-[10px] text-zinc-400">
+                    <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 underline underline-offset-2">Политика ПДн</a>
+                    <a id="bot-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-medium">Открыть отдельно ↗</a>
+                </div>
+            </div>
+
+            <div id="bot-form-placeholder" class="p-5 text-center space-y-3">
+                <div class="text-sm font-semibold text-white">Подключите Яндекс Форму</div>
+                <p class="text-[11px] text-zinc-400 leading-relaxed">
+                    Вставьте ссылку в <code class="font-mono text-cyan-300">YANDEX_FORM_URL</code> в <code class="font-mono text-cyan-300">index.html</code> — форма откроется прямо внутри этого окна.
+                </p>
+                <a id="bot-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">
+                    Написать в MAX ↗
+                </a>
+            </div>
+        </div>
     </div>
 
     <!-- JavaScript Logic -->
     <script>
-        // --- 0. Ссылки на проекты (меняются в трёх строках) ---
+        // --- 0. Ссылки и Яндекс Форма (меняются здесь) ---
         const DEMO_CAFE_URL = 'https://demo.1neuro.ru';
         const MENUWALL_URL = 'https://menuwall.1neuro.ru/';
         const CATALOG_DEMO_URL = 'catalog-demo.html';
+        const YANDEX_FORM_URL = 'https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/'; // форма обратной связи 1Neuro
+        const MAX_PUBLIC_URL = 'https://max.ru/'; // укажите ссылку на ваш канал или профиль в MAX (когда будет готов)
+
+        function isYandexFormConfigured() {
+            const raw = (YANDEX_FORM_URL || '').trim();
+            return /^https:\/\//i.test(raw);
+        }
+
+        function buildYandexEmbedUrl(rawUrl) {
+            const base = (rawUrl || '').trim();
+            if (!base) return '';
+            try {
+                const u = new URL(base);
+                u.searchParams.set('iframe', '1');
+                u.searchParams.set('theme', 'dark');
+                return u.toString();
+            } catch (_) {
+                const sep = base.includes('?') ? '&' : '?';
+                return base + sep + 'iframe=1&theme=dark';
+            }
+        }
+
+        function mountYandexForm(containerId, placeholderId, iframeId, directLinkId, loadNow) {
+            const container = document.getElementById(containerId);
+            const placeholder = document.getElementById(placeholderId);
+            const iframe = document.getElementById(iframeId);
+            const direct = document.getElementById(directLinkId);
+            if (!container || !placeholder || !iframe) return;
+
+            if (!isYandexFormConfigured()) {
+                container.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                return;
+            }
+            const cleanUrl = YANDEX_FORM_URL.trim();
+            const embedUrl = buildYandexEmbedUrl(cleanUrl);
+            if (direct) direct.href = cleanUrl;
+            placeholder.classList.add('hidden');
+            container.classList.remove('hidden');
+            if (loadNow && iframe.dataset.loadedSrc !== embedUrl) {
+                iframe.src = embedUrl;
+                iframe.dataset.loadedSrc = embedUrl;
+            }
+        }
+
         (function syncProjectLinks() {
             ['demo-cafe-link', 'nav-demo-link', 'mobile-demo-link', 'hero-demo-link'].forEach(id => {
                 const el = document.getElementById(id);
@@ -1146,6 +1183,14 @@
                 const el = document.getElementById(id);
                 if (el) el.href = CATALOG_DEMO_URL;
             });
+            ['footer-max-link', 'inline-placeholder-max', 'modal-placeholder-max', 'bot-placeholder-max'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = MAX_PUBLIC_URL;
+            });
+            // Initialize inline form on page (load immediately when URL is configured)
+            mountYandexForm('inline-form-container', 'inline-form-placeholder', 'inline-yandex-iframe', 'inline-form-direct', true);
+            mountYandexForm('modal-form-container', 'modal-form-placeholder', 'modal-yandex-iframe', 'modal-form-direct', false);
+            mountYandexForm('bot-form-container', 'bot-form-placeholder', 'bot-yandex-iframe', 'bot-form-direct', false);
             const hostBindings = [
                 { url: DEMO_CAFE_URL, hostId: 'demo-cafe-host', suffix: '' },
                 { url: MENUWALL_URL, hostId: 'menuwall-host', suffix: ' ↗' }
@@ -1305,26 +1350,21 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // --- 3. Modal Logic ---
+        // --- 3. Modal Logic (Yandex Forms embedded dark iframe) ---
         const modal = document.getElementById('contact-modal');
-        const formView = document.getElementById('modal-form-view');
-        const successView = document.getElementById('modal-success-view');
-        const serviceSelect = document.getElementById('service-select');
-        const leadForm = document.getElementById('lead-form');
+        const modalTopicBadge = document.getElementById('modal-topic-badge');
 
         function openModal(preselectedService = null) {
-            if (serviceSelect && preselectedService) {
-                const exists = Array.from(serviceSelect.options).some(opt => opt.value === preselectedService);
-                if (exists) {
-                    serviceSelect.value = preselectedService;
+            if (modalTopicBadge) {
+                if (preselectedService) {
+                    modalTopicBadge.textContent = 'Тема: ' + preselectedService;
+                    modalTopicBadge.classList.remove('hidden');
                 } else {
-                    const opt = new Option(preselectedService, preselectedService, true, true);
-                    opt.className = 'bg-[#0f1117] text-white';
-                    serviceSelect.add(opt);
+                    modalTopicBadge.textContent = '';
+                    modalTopicBadge.classList.add('hidden');
                 }
             }
-            formView.classList.remove('hidden');
-            successView.classList.add('hidden');
+            mountYandexForm('modal-form-container', 'modal-form-placeholder', 'modal-yandex-iframe', 'modal-form-direct', true);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
@@ -1344,16 +1384,6 @@
             if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
         });
 
-        // Simulated form submission
-        leadForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const tgValue = document.getElementById('tg-input').value.trim();
-            document.getElementById('submitted-tg').textContent = tgValue;
-            formView.classList.add('hidden');
-            successView.classList.remove('hidden');
-            leadForm.reset();
-        });
-
         // --- 4. Scroll Reveal Animation ---
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1365,144 +1395,207 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // --- 5. Interactive Draggable Neuro-Stickers Engine ---
-        const stickers = document.querySelectorAll('.neuro-sticker');
-        const stickersLayer = document.getElementById('stickers-layer');
-        const toggleStickersBtn = document.getElementById('toggle-stickers-btn');
-        let stickersVisible = true;
-        let topZIndex = 46;
+        // --- 5. Single Draggable & Clickable Robot Widget → Yandex Form ---
+        (function initRobotWidget() {
+            const bot = document.getElementById('sticker-bot');
+            const bubble = document.getElementById('bot-bubble');
+            const bubbleClose = document.getElementById('bot-bubble-close');
+            const popover = document.getElementById('bot-chat-popover');
+            const popClose = document.getElementById('bot-popover-close');
+            if (!bot || !popover) return;
 
-        // Calculate clean initial positions around viewport edges
-        function getInitialPositions() {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const isMobile = w < 640;
-            const size = isMobile ? 80 : 96;
-            const padX = isMobile ? 12 : 28;
+            let bubbleDismissed = false;
+            let bubbleTimer = null;
+            let isOpen = false;
 
-            return {
-                'sticker-bot': { x: padX, y: Math.max(90, h * 0.16) },
-                'sticker-orb': { x: w - size - padX, y: Math.max(96, h * 0.14) },
-                'sticker-drone': { x: padX, y: Math.min(h - size - 80, h * 0.68) },
-                'sticker-chip': { x: w - size - padX, y: Math.min(h - size - 95, h * 0.64) }
-            };
-        }
-
-        function resetStickers() {
-            const positions = getInitialPositions();
-            stickers.forEach(el => {
-                const pos = positions[el.id];
-                if (pos) {
-                    el.style.transition = 'left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease';
-                    el.style.left = pos.x + 'px';
-                    el.style.top = pos.y + 'px';
-                    el.style.transform = 'scale(1) rotate(0deg)';
-                    setTimeout(() => {
-                        el.style.transition = 'filter 0.25s ease, opacity 0.3s ease';
-                    }, 460);
-                }
-            });
-        }
-
-        function toggleStickers() {
-            stickersVisible = !stickersVisible;
-            stickersLayer.style.display = stickersVisible ? 'block' : 'none';
-            toggleStickersBtn.textContent = stickersVisible ? 'Скрыть стикеры' : 'Показать стикеры';
-        }
-
-        // Show cute tooltip on click or drag
-        function showStickerTooltip(el) {
-            const tooltip = el.querySelector('.sticker-tooltip');
-            if (!tooltip) return;
-            const phrases = (el.dataset.phrases || '').split('|').filter(Boolean);
-            if (phrases.length > 0) {
-                const idx = parseInt(el.dataset.phraseIdx || '0', 10);
-                tooltip.textContent = phrases[idx % phrases.length];
-                el.dataset.phraseIdx = String(idx + 1);
+            function botSize() {
+                return window.innerWidth < 640 ? 64 : 80;
             }
-            tooltip.classList.add('visible');
-            clearTimeout(el._tooltipTimer);
-            el._tooltipTimer = setTimeout(() => {
-                tooltip.classList.remove('visible');
-            }, 2200);
-        }
 
-        // Attach Pointer Events Drag & Tilt Physics
-        stickers.forEach(el => {
-            let isDragging = false;
+            function clampBotPosition(x, y) {
+                const sz = botSize();
+                const pad = 12;
+                return {
+                    x: Math.max(pad, Math.min(window.innerWidth - sz - pad, x)),
+                    y: Math.max(76, Math.min(window.innerHeight - sz - pad, y)),
+                };
+            }
+
+            function placeBotInitial() {
+                const sz = botSize();
+                const pos = clampBotPosition(window.innerWidth - sz - 20, window.innerHeight - sz - 22);
+                bot.style.left = pos.x + 'px';
+                bot.style.top = pos.y + 'px';
+                updateBubbleSide();
+            }
+
+            function updateBubbleSide() {
+                if (!bubble) return;
+                const rect = bot.getBoundingClientRect();
+                const onLeft = rect.left < window.innerWidth / 2;
+                bubble.classList.toggle('flip-right', onLeft);
+            }
+
+            function positionPopover() {
+                if (window.innerWidth < 640) return; // mobile uses CSS bottom-sheet
+                const rect = bot.getBoundingClientRect();
+                const popW = 400;
+                const popH = Math.min(popover.offsetHeight || 520, window.innerHeight - 32);
+                const gap = 12;
+
+                let left = rect.right - popW;
+                if (left < 12) left = rect.left;
+                left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+
+                let top = rect.top - popH - gap;
+                if (top < 16) {
+                    top = Math.min(window.innerHeight - popH - 16, rect.bottom + gap);
+                }
+                top = Math.max(16, top);
+
+                popover.style.left = left + 'px';
+                popover.style.top = top + 'px';
+                popover.style.right = 'auto';
+                popover.style.bottom = 'auto';
+            }
+
+            function hideBubble() {
+                if (bubble) bubble.classList.remove('visible');
+                clearTimeout(bubbleTimer);
+            }
+
+            function showBubble(durationMs = 7000) {
+                if (!bubble || bubbleDismissed || isOpen) return;
+                updateBubbleSide();
+                bubble.classList.add('visible');
+                clearTimeout(bubbleTimer);
+                if (durationMs > 0) {
+                    bubbleTimer = setTimeout(() => bubble.classList.remove('visible'), durationMs);
+                }
+            }
+
+            function openPopover() {
+                isOpen = true;
+                hideBubble();
+                mountYandexForm('bot-form-container', 'bot-form-placeholder', 'bot-yandex-iframe', 'bot-form-direct', true);
+                popover.classList.remove('hidden');
+                bot.setAttribute('aria-expanded', 'true');
+                positionPopover();
+            }
+
+            function closePopover() {
+                isOpen = false;
+                popover.classList.add('hidden');
+                bot.setAttribute('aria-expanded', 'false');
+            }
+
+            function togglePopover() {
+                if (isOpen) closePopover();
+                else openPopover();
+            }
+
+            // Drag vs Click physics (movement <= 6 px counts as click)
+            let isPointerDown = false;
+            let moved = false;
             let startX = 0, startY = 0;
             let origLeft = 0, origTop = 0;
             let lastX = 0;
 
-            el.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                el.setPointerCapture(e.pointerId);
-                topZIndex += 1;
-                el.style.zIndex = topZIndex;
-                el.classList.add('dragging');
+            bot.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('#bot-bubble')) return;
+                isPointerDown = true;
+                moved = false;
+                bot.setPointerCapture(e.pointerId);
 
-                const rect = el.getBoundingClientRect();
+                const rect = bot.getBoundingClientRect();
                 origLeft = rect.left;
                 origTop = rect.top;
                 startX = e.clientX;
                 startY = e.clientY;
                 lastX = e.clientX;
-
-                el.style.transform = 'scale(1.1) rotate(0deg)';
-                showStickerTooltip(el);
+                hideBubble();
             });
 
-            el.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
+            bot.addEventListener('pointermove', (e) => {
+                if (!isPointerDown) return;
                 const dx = e.clientX - startX;
                 const dy = e.clientY - startY;
+                if (!moved && Math.hypot(dx, dy) > 6) {
+                    moved = true;
+                    bot.classList.add('dragging');
+                }
+                if (!moved) return;
+
                 const vx = e.clientX - lastX;
                 lastX = e.clientX;
-
-                // Keep within viewport bounds softly
-                const maxX = window.innerWidth - el.offsetWidth;
-                const maxY = window.innerHeight - el.offsetHeight;
-                const nextX = Math.max(0, Math.min(maxX, origLeft + dx));
-                const nextY = Math.max(0, Math.min(maxY, origTop + dy));
-
-                el.style.left = nextX + 'px';
-                el.style.top = nextY + 'px';
-
-                // Dynamic tilt based on horizontal velocity
-                const tilt = Math.max(-18, Math.min(18, vx * 1.4));
-                el.style.transform = `scale(1.1) rotate(${tilt}deg)`;
+                const next = clampBotPosition(origLeft + dx, origTop + dy);
+                bot.style.left = next.x + 'px';
+                bot.style.top = next.y + 'px';
+                const tilt = Math.max(-16, Math.min(16, vx * 1.3));
+                bot.style.transform = `scale(1.06) rotate(${tilt}deg)`;
+                if (isOpen) positionPopover();
             });
 
-            function endDrag(e) {
-                if (!isDragging) return;
-                isDragging = false;
-                el.classList.remove('dragging');
-                el.style.transform = 'scale(1) rotate(0deg)';
-                try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+            function finishPointer(e) {
+                if (!isPointerDown) return;
+                isPointerDown = false;
+                bot.classList.remove('dragging');
+                bot.style.transform = 'scale(1) rotate(0deg)';
+                try { bot.releasePointerCapture(e.pointerId); } catch (_) {}
+                updateBubbleSide();
+                if (!moved) {
+                    togglePopover();
+                }
             }
 
-            el.addEventListener('pointerup', endDrag);
-            el.addEventListener('pointercancel', endDrag);
-        });
+            bot.addEventListener('pointerup', finishPointer);
+            bot.addEventListener('pointercancel', finishPointer);
 
-        // --- 6. Eye-Tracker Logic for Cyber-Drone ---
-        const droneEl = document.getElementById('sticker-drone');
-        const dronePupil = document.getElementById('drone-pupil');
+            bot.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    togglePopover();
+                }
+            });
 
-        window.addEventListener('pointermove', (e) => {
-            if (!stickersVisible || !droneEl || !dronePupil) return;
-            const rect = droneEl.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
-            const maxOffset = 6.5;
-            const offsetX = Math.cos(angle) * maxOffset;
-            const offsetY = Math.sin(angle) * maxOffset;
-            dronePupil.setAttribute('transform', `translate(${offsetX.toFixed(2)}, ${offsetY.toFixed(2)})`);
-        });
+            bot.addEventListener('mouseenter', () => {
+                if (!isPointerDown && !isOpen) showBubble(0);
+            });
+            bot.addEventListener('mouseleave', () => {
+                if (!isOpen) hideBubble();
+            });
 
-        // Place stickers on initial load
-        resetStickers();
+            if (bubble) {
+                bubble.addEventListener('click', (e) => {
+                    if (e.target.closest('#bot-bubble-close')) return;
+                    openPopover();
+                });
+            }
+            if (bubbleClose) {
+                bubbleClose.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    bubbleDismissed = true;
+                    hideBubble();
+                });
+            }
+            if (popClose) popClose.addEventListener('click', closePopover);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isOpen) closePopover();
+            });
+
+            window.addEventListener('resize', () => {
+                const rect = bot.getBoundingClientRect();
+                const clamped = clampBotPosition(rect.left, rect.top);
+                bot.style.left = clamped.x + 'px';
+                bot.style.top = clamped.y + 'px';
+                updateBubbleSide();
+                if (isOpen) positionPopover();
+            });
+
+            placeBotInitial();
+            setTimeout(() => showBubble(7000), 3000);
+        })();
 
         // --- 7. Deep Cosmic Starry Sky Canvas Engine ---
         (function initStarfield() {
