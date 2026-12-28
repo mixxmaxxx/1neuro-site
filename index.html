@@ -212,11 +212,8 @@
         #bot-chat-popover {
             position: fixed;
             z-index: 65;
-            width: 400px;
+            width: 340px;
             max-width: calc(100vw - 24px);
-            max-height: calc(100vh - 32px);
-            display: flex;
-            flex-direction: column;
             background: rgba(10, 15, 28, 0.97);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -225,22 +222,17 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
         }
 
-        #bot-chat-popover.hidden {
-            display: none !important;
-        }
-
         @media (max-width: 639px) {
             .bot-bubble {
                 display: none;
             }
             #bot-chat-popover {
-                left: 10px !important;
-                right: 10px !important;
-                bottom: 10px !important;
+                left: 12px !important;
+                right: 12px !important;
+                bottom: 12px !important;
                 top: auto !important;
                 width: auto !important;
                 max-width: none !important;
-                max-height: 82vh !important;
             }
         }
     </style>
@@ -338,7 +330,7 @@
 
                     <!-- Interactive Stickers Hint Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-xs text-indigo-200/90">
-                        <span>🤖 Есть вопрос? Нажми на робота в углу — откроется простая форма для контакта (его можно и перетаскивать!)</span>
+                        <span>🤖 Есть вопрос? Нажми на робота в углу — заявка уйдёт на почту и в мессенджер (робота можно перетаскивать!)</span>
                     </div>
 
                     <!-- Quick Trust Metrics -->
@@ -860,53 +852,79 @@
             </div>
         </section>
 
-        <!-- 6. SIMPLE FEEDBACK FORM SECTION (Yandex Forms, no backend needed) -->
+        <!-- 6. NATIVE DARK FEEDBACK FORM SECTION (sends to Layero API: SMTP + optional MAX/Telegram) -->
         <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/[0.06]">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-3xl mx-auto">
                 <div class="text-center max-w-2xl mx-auto mb-8 reveal">
                     <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Обратная связь</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white mt-2">Оставьте контакт — обсудим задачу</h2>
                     <p class="text-zinc-400 mt-3 text-sm sm:text-base">
-                        Заполните короткую форму — заявка сразу попадёт в таблицу ответов и на почту. Отвечу в ближайшее время.
+                        Короткая форма без лишних полей: заявка сразу уходит на почту (и в мессенджер, если подключён). Отвечу в ближайшее время.
                     </p>
                 </div>
 
-                <div class="glass rounded-3xl p-4 sm:p-6 border border-cyan-400/20 shadow-2xl shadow-black/40 reveal">
-                    <!-- Embedded Yandex Form container -->
-                    <div id="inline-form-container" class="space-y-3">
-                        <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1117]">
-                            <iframe id="inline-yandex-iframe"
-                                    title="Форма обратной связи 1Neuro"
-                                    src="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/?iframe=1&theme=dark"
-                                    data-loaded-src="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/?iframe=1&theme=dark"
-                                    width="100%"
-                                    height="640"
-                                    frameborder="0"
-                                    loading="lazy"
-                                    class="block w-full bg-[#0d1117]"></iframe>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-400">
-                            <span>Нажимая «Отправить», вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политикой обработки ПДн</a>.</span>
-                            <a id="inline-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-cyan-200 font-medium hover:underline">Открыть форму в новой вкладке ↗</a>
-                        </div>
+                <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-400/20 shadow-2xl shadow-black/40 reveal">
+                    <div id="inline-form-view">
+                        <form id="inline-feedback-form" class="space-y-4">
+                            <input type="text" id="inline-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inline-service-select" class="block text-xs font-medium text-zinc-300 mb-1.5">Тема обращения</label>
+                                    <select id="inline-service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151821] border border-white/[0.1] text-sm text-white focus:outline-none focus:border-cyan-400">
+                                        <option value="" class="bg-[#0f1117] text-zinc-300">Не выбрано — нужна консультация</option>
+                                        <option value="Telegram Mini Apps и боты" class="bg-[#0f1117] text-white">Telegram Mini Apps и боты</option>
+                                        <option value="Корпоративный сайт-каталог + Mini App" class="bg-[#0f1117] text-white">Корпоративный сайт-каталог + Mini App</option>
+                                        <option value="Дашборды и автоматизация" class="bg-[#0f1117] text-white">Дашборды и автоматизация</option>
+                                        <option value="ИИ-контент и медиа" class="bg-[#0f1117] text-white">ИИ-контент и медиа</option>
+                                        <option value="Экраны и киоски" class="bg-[#0f1117] text-white">Экраны и киоски</option>
+                                        <option value="MenuWall — пилот / партнёрство" class="bg-[#0f1117] text-white">MenuWall — пилот / партнёрство</option>
+                                        <option value="Партнёрство / Предложение по домену 1neuro.ru" class="bg-[#0f1117] text-white">Партнёрство / Предложение по домену 1neuro.ru</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="inline-name" class="block text-xs font-medium text-zinc-300 mb-1.5">Ваше имя (необязательно)</label>
+                                    <input id="inline-name" type="text" maxlength="80" placeholder="Например: Алексей" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inline-contact" class="block text-xs font-medium text-zinc-300 mb-1.5">Контакт для ответа (телефон, MAX, Telegram или email) *</label>
+                                <input id="inline-contact" type="text" required maxlength="120" placeholder="+7 999 000-00-00, @username или email" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400">
+                            </div>
+
+                            <div>
+                                <label for="inline-message" class="block text-xs font-medium text-zinc-300 mb-1.5">Коротко о задаче *</label>
+                                <textarea id="inline-message" rows="3" required maxlength="2000" placeholder="Например: нужен сайт-каталог с Mini App или дашборд для точки..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                            </div>
+
+                            <label class="flex items-start gap-2.5 text-[11px] sm:text-xs text-zinc-400 leading-snug cursor-pointer select-none">
+                                <input id="inline-consent" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-white/[0.06] accent-cyan-400">
+                                <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политикой конфиденциальности</a>.</span>
+                            </label>
+
+                            <div id="inline-error" class="hidden rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200 space-y-1.5">
+                                <div id="inline-error-text">Не удалось отправить заявку.</div>
+                                <a id="inline-max-fallback" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline">Написать напрямую в MAX ↗</a>
+                            </div>
+
+                            <button id="inline-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+                                Отправить заявку
+                            </button>
+                        </form>
                     </div>
 
-                    <!-- Placeholder shown only if YANDEX_FORM_URL is cleared -->
-                    <div id="inline-form-placeholder" class="hidden p-6 sm:p-8 text-center space-y-4">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-xl">📝</div>
-                        <div class="space-y-1.5 max-w-lg mx-auto">
-                            <h3 class="font-display text-base sm:text-lg font-semibold text-white">Осталось вставить ссылку на Яндекс Форму</h3>
-                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                В файле <code class="font-mono text-cyan-300 bg-white/[0.05] px-1.5 py-0.5 rounded">index.html</code> вставьте вашу ссылку в строку
-                                <code class="font-mono text-cyan-300 bg-white/[0.05] px-1.5 py-0.5 rounded">const YANDEX_FORM_URL = '...'</code> —
-                                и здесь, в окне «Обсудить задачу» и у робота сразу появится готовая тёмная форма.
-                            </p>
+                    <div id="inline-success-view" class="hidden text-center py-8 space-y-3">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </div>
-                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                            <a id="inline-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs sm:text-sm font-semibold text-white transition-all">
-                                Перейти в MAX ↗
-                            </a>
-                        </div>
+                        <h3 class="font-display text-xl font-semibold text-white">Заявка принята!</h3>
+                        <p class="text-sm text-zinc-400 max-w-md mx-auto">
+                            Я получил сообщение и скоро отвечу на <span id="inline-submitted-contact" class="text-cyan-300 font-medium"></span>.
+                        </p>
+                        <button type="button" id="inline-send-another" class="mt-2 px-5 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-medium text-xs sm:text-sm transition-all">
+                            Отправить ещё одну
+                        </button>
                     </div>
                 </div>
             </div>
@@ -976,55 +994,82 @@
         </div>
     </div>
 
-    <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-2xl bg-[#0d1117] border border-white/[0.12] shadow-2xl overflow-hidden">
-            <!-- Header -->
-            <div class="px-5 py-4 border-b border-white/[0.08] flex items-start justify-between gap-3 bg-[#0f131c]">
-                <div class="min-w-0">
-                    <h3 class="font-display text-lg sm:text-xl font-semibold text-white">Обсудить задачу</h3>
-                    <p class="text-xs text-zinc-400 mt-1">Оставьте контакт в форме — заявка попадёт в таблицу и на почту.</p>
-                    <div id="modal-topic-badge" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/25 text-[11px] font-medium text-cyan-200"></div>
-                </div>
-                <button type="button" onclick="closeModal()" aria-label="Закрыть" class="shrink-0 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+    <div id="contact-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-2xl bg-[#0f1117] border border-white/[0.12] p-6 sm:p-7 shadow-2xl">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Form View -->
+            <div id="modal-form-view">
+                <h3 class="font-display text-xl font-semibold text-white">Обсудить задачу</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 mb-5">
+                    Оставьте контакт (телефон, MAX, Telegram или email) — заявка сразу придёт на почту и в мессенджер, отвечу в ближайшее время.
+                </p>
+
+                <form id="lead-form" class="space-y-4">
+                    <!-- Honeypot against bots -->
+                    <input type="text" id="lead-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                    <div>
+                        <label for="service-select" class="block text-xs font-medium text-zinc-300 mb-1.5">Интересующее решение</label>
+                        <select id="service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#151821] border border-white/[0.1] text-sm text-white focus:outline-none focus:border-indigo-400">
+                            <option value="" class="bg-[#0f1117] text-zinc-300">Не выбрано — нужна консультация</option>
+                            <option value="Telegram Mini Apps и боты" class="bg-[#0f1117] text-white">Telegram Mini Apps и боты</option>
+                            <option value="Корпоративный сайт-каталог + Mini App" class="bg-[#0f1117] text-white">Корпоративный сайт-каталог + Mini App</option>
+                            <option value="Дашборды и автоматизация" class="bg-[#0f1117] text-white">Дашборды и автоматизация</option>
+                            <option value="ИИ-контент и медиа" class="bg-[#0f1117] text-white">ИИ-контент и медиа</option>
+                            <option value="Экраны и киоски" class="bg-[#0f1117] text-white">Экраны и киоски</option>
+                            <option value="MenuWall — пилот / партнёрство" class="bg-[#0f1117] text-white">MenuWall — пилот / партнёрство</option>
+                            <option value="Партнёрство / Предложение по домену 1neuro.ru" class="bg-[#0f1117] text-white">Партнёрство / Предложение по домену 1neuro.ru</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="tg-input" class="block text-xs font-medium text-zinc-300 mb-1.5">Контакт для ответа (телефон, MAX, Telegram или email) *</label>
+                        <input id="tg-input" type="text" required placeholder="+7 999 000-00-00, @username или email" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400">
+                    </div>
+
+                    <div>
+                        <label for="task-input" class="block text-xs font-medium text-zinc-300 mb-1.5">Кратко о задаче</label>
+                        <textarea id="task-input" rows="3" required placeholder="Например: нужен каталог с Mini App или дашборд для точки..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 text-[11px] text-zinc-400 leading-snug cursor-pointer select-none">
+                        <input id="lead-consent" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-white/[0.06] accent-cyan-400">
+                        <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политикой конфиденциальности</a>.</span>
+                    </label>
+
+                    <div id="lead-error" class="hidden rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200 space-y-1.5">
+                        <div id="lead-error-text">Не удалось отправить сообщение.</div>
+                        <a id="lead-max-fallback" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline">Написать напрямую в MAX ↗</a>
+                    </div>
+
+                    <button id="lead-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+                        Отправить заявку
+                    </button>
+                </form>
             </div>
 
-            <!-- Body -->
-            <div class="overflow-y-auto flex-1 p-4 sm:p-5">
-                <div id="modal-form-container" class="hidden space-y-3">
-                    <div class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]">
-                        <iframe id="modal-yandex-iframe"
-                                title="Форма обратной связи 1Neuro"
-                                src="about:blank"
-                                width="100%"
-                                height="580"
-                                frameborder="0"
-                                loading="lazy"
-                                class="block w-full bg-[#0d1117]"></iframe>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
-                        <span>Данные защищены (<a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политика ПДн</a>).</span>
-                        <a id="modal-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-medium">Открыть отдельно ↗</a>
-                    </div>
+            <!-- Success View -->
+            <div id="modal-success-view" class="hidden text-center py-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </div>
-
-                <div id="modal-form-placeholder" class="py-8 px-4 text-center space-y-3">
-                    <div class="w-11 h-11 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-lg">📝</div>
-                    <div class="text-sm font-semibold text-white">Ссылка на форму ещё не указана</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
-                        Вставьте адрес вашей Яндекс Формы в строку <code class="font-mono text-cyan-300">const YANDEX_FORM_URL = '...'</code> в начале скрипта <code class="font-mono text-cyan-300">index.html</code>.
-                    </p>
-                    <a id="modal-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">
-                        Написать в MAX ↗
-                    </a>
-                </div>
+                <h3 class="font-display text-xl font-semibold text-white">Заявка принята!</h3>
+                <p class="text-sm text-zinc-400 mt-2 mb-6">
+                    Сообщение уже получено — скоро отвечу на <span id="submitted-tg" class="text-cyan-300 font-medium"></span>.
+                </p>
+                <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-medium text-sm transition-all">
+                    Отлично, закрыть
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- 8. SINGLE DRAGGABLE & CLICKABLE ROBOT WIDGET → YANDEX FORM -->
-    <div id="sticker-bot" class="neuro-sticker w-16 h-16 sm:w-20 sm:h-20" role="button" tabindex="0" aria-label="Открыть форму обратной связи" aria-expanded="false">
+    <!-- 8. SINGLE DRAGGABLE & CLICKABLE ROBOT WIDGET → LAYERO FEEDBACK API -->
+    <div id="sticker-bot" class="neuro-sticker w-16 h-16 sm:w-20 sm:h-20" role="button" tabindex="0" aria-label="Оставить заявку или вопрос" aria-expanded="false">
         <div id="bot-bubble" class="bot-bubble" role="status">
             <span>Есть вопрос? Напишите мне</span>
             <button type="button" id="bot-bubble-close" aria-label="Скрыть подсказку" class="text-zinc-400 hover:text-white leading-none text-sm pl-1">×</button>
@@ -1071,105 +1116,75 @@
         </div>
     </div>
 
-    <!-- Compact Floating Feedback Popover (Yandex Forms, no backend needed) -->
-    <div id="bot-chat-popover" class="hidden overflow-hidden" role="dialog" aria-label="Форма обратной связи">
+    <!-- Compact Floating Feedback Popover (sends via Layero API: SMTP + optional MAX/Telegram) -->
+    <div id="bot-chat-popover" class="hidden overflow-hidden" role="dialog" aria-label="Быстрая заявка">
         <!-- Popover Header -->
-        <div class="px-4 py-3 border-b border-white/[0.08] bg-gradient-to-r from-indigo-500/15 via-transparent to-cyan-500/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="px-4 py-3 border-b border-white/[0.08] bg-gradient-to-r from-indigo-500/15 via-transparent to-cyan-500/10 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0 text-sm">🤖</div>
                 <div class="min-w-0">
-                    <div class="text-xs font-semibold text-white truncate">Есть вопрос? Оставьте контакт</div>
+                    <div class="text-xs font-semibold text-white truncate">Есть вопрос? Напишите мне</div>
                     <div class="text-[10px] text-emerald-300 flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span>Заявка придёт на почту и в таблицу</span>
+                        <span>Заявка придёт на почту и в мессенджер</span>
                     </div>
                 </div>
             </div>
             <button type="button" id="bot-popover-close" aria-label="Закрыть окно" class="shrink-0 w-7 h-7 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.08] flex items-center justify-center text-lg leading-none transition-colors">×</button>
         </div>
 
-        <!-- Popover Body -->
-        <div class="p-3 overflow-y-auto flex-1 bg-[#0d1117]">
-            <div id="bot-form-container" class="hidden space-y-2">
-                <div class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d1117]">
-                    <iframe id="bot-yandex-iframe"
-                            title="Быстрая заявка 1Neuro"
-                            src="about:blank"
-                            width="100%"
-                            height="460"
-                            frameborder="0"
-                            loading="lazy"
-                            class="block w-full bg-[#0d1117]"></iframe>
-                </div>
-                <div class="flex items-center justify-between gap-2 px-1 text-[10px] text-zinc-400">
-                    <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 underline underline-offset-2">Политика ПДн</a>
-                    <a id="bot-form-direct" href="https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline font-medium">Открыть отдельно ↗</a>
-                </div>
+        <!-- Popover Form View -->
+        <div id="bot-form-view" class="p-4 space-y-3">
+            <!-- Quick Topic Pills -->
+            <div class="flex flex-wrap gap-1.5" id="bot-topics">
+                <button type="button" data-topic="Mini App / Сайт" class="bot-topic px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-500/15 border border-white/[0.08] text-[11px] text-zinc-300 transition-all">Mini App</button>
+                <button type="button" data-topic="Дашборд выручки" class="bot-topic px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-500/15 border border-white/[0.08] text-[11px] text-zinc-300 transition-all">Дашборд</button>
+                <button type="button" data-topic="MenuWall" class="bot-topic px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-500/15 border border-white/[0.08] text-[11px] text-zinc-300 transition-all">MenuWall</button>
+                <button type="button" data-topic="Другой вопрос" class="bot-topic px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-500/15 border border-white/[0.08] text-[11px] text-zinc-300 transition-all">Другой</button>
             </div>
 
-            <div id="bot-form-placeholder" class="p-5 text-center space-y-3">
-                <div class="text-sm font-semibold text-white">Подключите Яндекс Форму</div>
-                <p class="text-[11px] text-zinc-400 leading-relaxed">
-                    Вставьте ссылку в <code class="font-mono text-cyan-300">YANDEX_FORM_URL</code> в <code class="font-mono text-cyan-300">index.html</code> — форма откроется прямо внутри этого окна.
-                </p>
-                <a id="bot-placeholder-max" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-semibold text-white transition-all">
-                    Написать в MAX ↗
-                </a>
-            </div>
+            <form id="bot-feedback-form" class="space-y-2.5">
+                <input type="text" id="bot-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                <input id="bot-name" type="text" maxlength="80" placeholder="Ваше имя (необязательно)" class="w-full px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400">
+
+                <input id="bot-contact" type="text" required maxlength="120" placeholder="Контакт (телефон, MAX, @user или email) *" class="w-full px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400">
+
+                <textarea id="bot-message" rows="3" required maxlength="2000" placeholder="Коротко напишите вопрос или задачу... *" class="w-full px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+
+                <label class="flex items-start gap-2 text-[10px] text-zinc-400 leading-snug cursor-pointer select-none">
+                    <input id="bot-consent" type="checkbox" required class="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-white/20 bg-white/[0.06] accent-cyan-400">
+                    <span>Согласен на обработку ПДн (<a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">политика</a>)</span>
+                </label>
+
+                <div id="bot-error" class="hidden rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-[11px] text-rose-200 space-y-1">
+                    <div id="bot-error-text">Не удалось отправить.</div>
+                    <a id="bot-max-fallback" href="https://max.ru/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:underline">Написать напрямую в MAX ↗</a>
+                </div>
+
+                <button id="bot-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-lg shadow-cyan-500/20 transition-all active:scale-95">
+                    Отправить заявку
+                </button>
+            </form>
+        </div>
+
+        <!-- Popover Success View -->
+        <div id="bot-success-view" class="hidden p-5 text-center space-y-3">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-lg">✓</div>
+            <div class="text-sm font-semibold text-white">Заявка отправлена!</div>
+            <p class="text-xs text-zinc-400">Скоро отвечу на <span id="bot-submitted-contact" class="text-cyan-300 font-medium"></span>.</p>
+            <button type="button" id="bot-send-another" class="w-full py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-xs font-medium text-white transition-all">Написать ещё</button>
         </div>
     </div>
 
     <!-- JavaScript Logic -->
     <script>
-        // --- 0. Ссылки и Яндекс Форма (меняются здесь) ---
+        // --- 0. Ссылки и адрес сервера обратной связи Layero (меняются здесь) ---
         const DEMO_CAFE_URL = 'https://demo.1neuro.ru';
         const MENUWALL_URL = 'https://menuwall.1neuro.ru/';
         const CATALOG_DEMO_URL = 'catalog-demo.html';
-        const YANDEX_FORM_URL = 'https://forms.yandex.ru/u/6b3293f7aeb35211ea0cd014/'; // форма обратной связи 1Neuro
-        const MAX_PUBLIC_URL = 'https://max.ru/'; // укажите ссылку на ваш канал или профиль в MAX (когда будет готов)
-
-        function isYandexFormConfigured() {
-            const raw = (YANDEX_FORM_URL || '').trim();
-            return /^https:\/\//i.test(raw);
-        }
-
-        function buildYandexEmbedUrl(rawUrl) {
-            const base = (rawUrl || '').trim();
-            if (!base) return '';
-            try {
-                const u = new URL(base);
-                u.searchParams.set('iframe', '1');
-                u.searchParams.set('theme', 'dark');
-                return u.toString();
-            } catch (_) {
-                const sep = base.includes('?') ? '&' : '?';
-                return base + sep + 'iframe=1&theme=dark';
-            }
-        }
-
-        function mountYandexForm(containerId, placeholderId, iframeId, directLinkId, loadNow) {
-            const container = document.getElementById(containerId);
-            const placeholder = document.getElementById(placeholderId);
-            const iframe = document.getElementById(iframeId);
-            const direct = document.getElementById(directLinkId);
-            if (!container || !placeholder || !iframe) return;
-
-            if (!isYandexFormConfigured()) {
-                container.classList.add('hidden');
-                placeholder.classList.remove('hidden');
-                return;
-            }
-            const cleanUrl = YANDEX_FORM_URL.trim();
-            const embedUrl = buildYandexEmbedUrl(cleanUrl);
-            if (direct) direct.href = cleanUrl;
-            placeholder.classList.add('hidden');
-            container.classList.remove('hidden');
-            if (loadNow && iframe.dataset.loadedSrc !== embedUrl) {
-                iframe.src = embedUrl;
-                iframe.dataset.loadedSrc = embedUrl;
-            }
-        }
-
+        const FEEDBACK_API_URL = 'https://feedback-api.1neuro.ru'; // адрес вашего 1neuro-feedback-api-v2 на Layero (свой поддомен или *.layero.app)
+        const MAX_PUBLIC_URL = 'https://max.ru/';                  // укажите ваш канал / профиль в MAX
         (function syncProjectLinks() {
             ['demo-cafe-link', 'nav-demo-link', 'mobile-demo-link', 'hero-demo-link'].forEach(id => {
                 const el = document.getElementById(id);
@@ -1183,14 +1198,10 @@
                 const el = document.getElementById(id);
                 if (el) el.href = CATALOG_DEMO_URL;
             });
-            ['footer-max-link', 'inline-placeholder-max', 'modal-placeholder-max', 'bot-placeholder-max'].forEach(id => {
+            ['footer-max-link', 'inline-max-fallback', 'bot-max-fallback', 'lead-max-fallback'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.href = MAX_PUBLIC_URL;
             });
-            // Initialize inline form on page (load immediately when URL is configured)
-            mountYandexForm('inline-form-container', 'inline-form-placeholder', 'inline-yandex-iframe', 'inline-form-direct', true);
-            mountYandexForm('modal-form-container', 'modal-form-placeholder', 'modal-yandex-iframe', 'modal-form-direct', false);
-            mountYandexForm('bot-form-container', 'bot-form-placeholder', 'bot-yandex-iframe', 'bot-form-direct', false);
             const hostBindings = [
                 { url: DEMO_CAFE_URL, hostId: 'demo-cafe-host', suffix: '' },
                 { url: MENUWALL_URL, hostId: 'menuwall-host', suffix: ' ↗' }
@@ -1350,21 +1361,28 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // --- 3. Modal Logic (Yandex Forms embedded dark iframe) ---
+        // --- 3. Modal Logic ---
         const modal = document.getElementById('contact-modal');
-        const modalTopicBadge = document.getElementById('modal-topic-badge');
+        const formView = document.getElementById('modal-form-view');
+        const successView = document.getElementById('modal-success-view');
+        const serviceSelect = document.getElementById('service-select');
+        const leadForm = document.getElementById('lead-form');
 
         function openModal(preselectedService = null) {
-            if (modalTopicBadge) {
-                if (preselectedService) {
-                    modalTopicBadge.textContent = 'Тема: ' + preselectedService;
-                    modalTopicBadge.classList.remove('hidden');
+            if (serviceSelect && preselectedService) {
+                const exists = Array.from(serviceSelect.options).some(opt => opt.value === preselectedService);
+                if (exists) {
+                    serviceSelect.value = preselectedService;
                 } else {
-                    modalTopicBadge.textContent = '';
-                    modalTopicBadge.classList.add('hidden');
+                    const opt = new Option(preselectedService, preselectedService, true, true);
+                    opt.className = 'bg-[#0f1117] text-white';
+                    serviceSelect.add(opt);
                 }
             }
-            mountYandexForm('modal-form-container', 'modal-form-placeholder', 'modal-yandex-iframe', 'modal-form-direct', true);
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+            const errEl = document.getElementById('lead-error');
+            if (errEl) errEl.classList.add('hidden');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
@@ -1384,6 +1402,134 @@
             if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
         });
 
+        // Shared sender to Layero Feedback API (SMTP + optional MAX / Telegram, no database)
+        async function sendFeedback(payload) {
+            const endpoint = FEEDBACK_API_URL.replace(/\/$/, '') + '/api/feedback';
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            let data = {};
+            try { data = await res.json(); } catch (_) {}
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || 'Не удалось отправить заявку. Попробуйте позже.');
+            }
+            return data;
+        }
+
+        // Modal form submission → MAX
+        const leadErrorBox = document.getElementById('lead-error');
+        const leadErrorText = document.getElementById('lead-error-text');
+        const leadSubmitBtn = document.getElementById('lead-submit-btn');
+
+        leadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (leadErrorBox) leadErrorBox.classList.add('hidden');
+            const contactVal = document.getElementById('tg-input').value.trim();
+            const msgVal = document.getElementById('task-input').value.trim();
+            const serviceVal = serviceSelect ? serviceSelect.value : '';
+            const consentVal = document.getElementById('lead-consent').checked;
+            const honeyVal = document.getElementById('lead-website').value.trim();
+
+            if (!consentVal) {
+                leadErrorText.textContent = 'Отметьте согласие на обработку персональных данных.';
+                leadErrorBox.classList.remove('hidden');
+                return;
+            }
+
+            const origLabel = leadSubmitBtn.textContent;
+            leadSubmitBtn.disabled = true;
+            leadSubmitBtn.textContent = 'Отправляем...';
+
+            try {
+                await sendFeedback({
+                    source: 'modal',
+                    service: serviceVal,
+                    contact: contactVal,
+                    message: msgVal,
+                    consent: true,
+                    website: honeyVal,
+                    page_url: window.location.href,
+                });
+                document.getElementById('submitted-tg').textContent = contactVal;
+                formView.classList.add('hidden');
+                successView.classList.remove('hidden');
+                leadForm.reset();
+            } catch (err) {
+                leadErrorText.textContent = (err && err.message) ? err.message : 'Сервер отправки временно недоступен.';
+                leadErrorBox.classList.remove('hidden');
+            } finally {
+                leadSubmitBtn.disabled = false;
+                leadSubmitBtn.textContent = origLabel;
+            }
+        });
+
+
+        // Inline #contact form handler → Layero Feedback API
+        (function initInlineForm() {
+            const form = document.getElementById('inline-feedback-form');
+            const formViewEl = document.getElementById('inline-form-view');
+            const successViewEl = document.getElementById('inline-success-view');
+            const errBox = document.getElementById('inline-error');
+            const errText = document.getElementById('inline-error-text');
+            const submitBtn = document.getElementById('inline-submit-btn');
+            const sendAnother = document.getElementById('inline-send-another');
+            if (!form) return;
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errBox.classList.add('hidden');
+
+                const serviceVal = (document.getElementById('inline-service-select')?.value || '').trim();
+                const nameVal = document.getElementById('inline-name').value.trim();
+                const contactVal = document.getElementById('inline-contact').value.trim();
+                const msgVal = document.getElementById('inline-message').value.trim();
+                const consentVal = document.getElementById('inline-consent').checked;
+                const honeyVal = document.getElementById('inline-website').value.trim();
+
+                if (!consentVal) {
+                    errText.textContent = 'Отметьте согласие на обработку персональных данных.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                const origLabel = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправляем...';
+
+                try {
+                    await sendFeedback({
+                        source: 'inline',
+                        service: serviceVal,
+                        name: nameVal,
+                        contact: contactVal,
+                        message: msgVal,
+                        consent: true,
+                        website: honeyVal,
+                        page_url: window.location.href,
+                    });
+                    document.getElementById('inline-submitted-contact').textContent = contactVal;
+                    formViewEl.classList.add('hidden');
+                    successViewEl.classList.remove('hidden');
+                    form.reset();
+                } catch (err) {
+                    errText.textContent = (err && err.message) ? err.message : 'Сервер отправки временно недоступен.';
+                    errBox.classList.remove('hidden');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = origLabel;
+                }
+            });
+
+            if (sendAnother) {
+                sendAnother.addEventListener('click', () => {
+                    successViewEl.classList.add('hidden');
+                    formViewEl.classList.remove('hidden');
+                });
+            }
+        })();
+
         // --- 4. Scroll Reveal Animation ---
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1395,15 +1541,23 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // --- 5. Single Draggable & Clickable Robot Widget → Yandex Form ---
+        // --- 5. Single Draggable & Clickable Robot Widget → MAX Feedback ---
         (function initRobotWidget() {
             const bot = document.getElementById('sticker-bot');
             const bubble = document.getElementById('bot-bubble');
             const bubbleClose = document.getElementById('bot-bubble-close');
             const popover = document.getElementById('bot-chat-popover');
             const popClose = document.getElementById('bot-popover-close');
+            const botForm = document.getElementById('bot-feedback-form');
+            const botFormView = document.getElementById('bot-form-view');
+            const botSuccessView = document.getElementById('bot-success-view');
+            const botErrorBox = document.getElementById('bot-error');
+            const botErrorText = document.getElementById('bot-error-text');
+            const botSubmitBtn = document.getElementById('bot-submit-btn');
+            const botSendAnother = document.getElementById('bot-send-another');
             if (!bot || !popover) return;
 
+            let selectedTopic = '';
             let bubbleDismissed = false;
             let bubbleTimer = null;
             let isOpen = false;
@@ -1439,8 +1593,8 @@
             function positionPopover() {
                 if (window.innerWidth < 640) return; // mobile uses CSS bottom-sheet
                 const rect = bot.getBoundingClientRect();
-                const popW = 400;
-                const popH = Math.min(popover.offsetHeight || 520, window.innerHeight - 32);
+                const popW = 340;
+                const popH = Math.min(popover.offsetHeight || 390, window.innerHeight - 24);
                 const gap = 12;
 
                 let left = rect.right - popW;
@@ -1448,10 +1602,10 @@
                 left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
 
                 let top = rect.top - popH - gap;
-                if (top < 16) {
-                    top = Math.min(window.innerHeight - popH - 16, rect.bottom + gap);
+                if (top < 12) {
+                    top = Math.min(window.innerHeight - popH - 12, rect.bottom + gap);
                 }
-                top = Math.max(16, top);
+                top = Math.max(12, top);
 
                 popover.style.left = left + 'px';
                 popover.style.top = top + 'px';
@@ -1477,10 +1631,13 @@
             function openPopover() {
                 isOpen = true;
                 hideBubble();
-                mountYandexForm('bot-form-container', 'bot-form-placeholder', 'bot-yandex-iframe', 'bot-form-direct', true);
                 popover.classList.remove('hidden');
                 bot.setAttribute('aria-expanded', 'true');
                 positionPopover();
+                const contactInput = document.getElementById('bot-contact');
+                if (contactInput && window.innerWidth >= 640) {
+                    setTimeout(() => contactInput.focus(), 60);
+                }
             }
 
             function closePopover() {
@@ -1593,6 +1750,82 @@
                 if (isOpen) positionPopover();
             });
 
+            // Quick topic pills
+            document.querySelectorAll('.bot-topic').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const topic = btn.dataset.topic || '';
+                    selectedTopic = selectedTopic === topic ? '' : topic;
+                    document.querySelectorAll('.bot-topic').forEach((b) => {
+                        const act = b.dataset.topic === selectedTopic;
+                        b.className = 'bot-topic px-2.5 py-1 rounded-lg border text-[11px] transition-all ' + (
+                            act
+                                ? 'bg-cyan-500/20 border-cyan-400/40 text-cyan-200 font-semibold'
+                                : 'bg-white/[0.05] hover:bg-cyan-500/15 border-white/[0.08] text-zinc-300'
+                        );
+                    });
+                });
+            });
+
+            // Submit feedback to MAX backend
+            botForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                botErrorBox.classList.add('hidden');
+
+                const nameVal = document.getElementById('bot-name').value.trim();
+                const contactVal = document.getElementById('bot-contact').value.trim();
+                const msgVal = document.getElementById('bot-message').value.trim();
+                const consentVal = document.getElementById('bot-consent').checked;
+                const honeyVal = document.getElementById('bot-website').value.trim();
+
+                if (!consentVal) {
+                    botErrorText.textContent = 'Отметьте согласие на обработку ПДн.';
+                    botErrorBox.classList.remove('hidden');
+                    return;
+                }
+
+                const origLabel = botSubmitBtn.textContent;
+                botSubmitBtn.disabled = true;
+                botSubmitBtn.textContent = 'Отправляем...';
+
+                try {
+                    await sendFeedback({
+                        source: 'bot_widget',
+                        service: selectedTopic,
+                        name: nameVal,
+                        contact: contactVal,
+                        message: msgVal,
+                        consent: true,
+                        website: honeyVal,
+                        page_url: window.location.href,
+                    });
+                    document.getElementById('bot-submitted-contact').textContent = contactVal;
+                    botFormView.classList.add('hidden');
+                    botSuccessView.classList.remove('hidden');
+                    botForm.reset();
+                    selectedTopic = '';
+                    document.querySelectorAll('.bot-topic').forEach((b) => {
+                        b.className = 'bot-topic px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-cyan-500/15 border border-white/[0.08] text-[11px] text-zinc-300 transition-all';
+                    });
+                    if (isOpen) positionPopover();
+                } catch (err) {
+                    botErrorText.textContent = (err && err.message) ? err.message : 'Сервер отправки недоступен.';
+                    botErrorBox.classList.remove('hidden');
+                    if (isOpen) positionPopover();
+                } finally {
+                    botSubmitBtn.disabled = false;
+                    botSubmitBtn.textContent = origLabel;
+                }
+            });
+
+            if (botSendAnother) {
+                botSendAnother.addEventListener('click', () => {
+                    botSuccessView.classList.add('hidden');
+                    botFormView.classList.remove('hidden');
+                    if (isOpen) positionPopover();
+                });
+            }
+
+            // Initialize position & gentle first greeting bubble
             placeBotInitial();
             setTimeout(() => showBubble(7000), 3000);
         })();
