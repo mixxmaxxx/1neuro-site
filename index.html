@@ -660,7 +660,114 @@
                             </div>
                         </div>
                     </div>
-                </article>
+                
+                    <div class="mt-6 pt-6 border-t border-white/[0.08] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Живые превью интерфейсов · сайт и Mini App</span>
+                            <span class="text-[11px] text-zinc-400">Нажмите — откроется просмотр на 5 экранов</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                            <!-- Desktop Browser Mockup -->
+                            <button type="button" onclick="openInterfaceViewer(0)" class="lg:col-span-8 site-mock-btn group text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр каталога НордТех">
+                                <div class="site-browser">
+                                    <div class="site-browser-bar">
+                                        <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-rose-400/80 inline-block"></i><i class="w-2 h-2 rounded-full bg-amber-400/80 inline-block"></i><i class="w-2 h-2 rounded-full bg-emerald-400/80 inline-block"></i></span>
+                                        <span class="site-url">nordtech.1neuro.ru/catalog</span>
+                                        <span class="text-[10px] text-cyan-300 font-semibold hidden sm:inline">Открыть ↗</span>
+                                    </div>
+                                    <div class="p-3 sm:p-4 space-y-3">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div class="text-xs font-bold text-white">НордТех <span class="font-normal text-zinc-400">· каталог модулей</span></div>
+                                            <div class="flex flex-wrap gap-1.5 text-[10px]">
+                                                <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">Все (6)</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">Конвейеры</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">Сортировка</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">Стеллажи</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                            <div class="site-prod-card">
+                                                <svg viewBox="0 0 120 46" class="w-full h-11 rounded-lg bg-[#060c18] mb-2" aria-hidden="true">
+                                                    <rect x="14" y="24" width="92" height="8" rx="3" fill="#1e293b" stroke="#22d3ee" stroke-width="1.3"/>
+                                                    <line x1="22" y1="32" x2="22" y2="41" stroke="#475569" stroke-width="2.5"/><line x1="98" y1="32" x2="98" y2="41" stroke="#475569" stroke-width="2.5"/>
+                                                    <rect x="30" y="13" width="22" height="11" rx="2" fill="#0ea5e9" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1"/>
+                                                    <rect x="64" y="15" width="18" height="9" rx="2" fill="#6366f1" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/>
+                                                </svg>
+                                                <div class="text-[9px] font-mono text-cyan-300">NT-RL200</div>
+                                                <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Роликовый конвейер RL-200</div>
+                                                <div class="flex items-center justify-between mt-1.5">
+                                                    <span class="text-[11px] font-bold text-white">189 000 ₽</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">В наличии</span>
+                                                </div>
+                                            </div>
+                                            <div class="site-prod-card">
+                                                <svg viewBox="0 0 120 46" class="w-full h-11 rounded-lg bg-[#060c18] mb-2" aria-hidden="true">
+                                                    <path d="M12 28 H62 L94 14" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" fill="none"/>
+                                                    <path d="M56 28 H108" stroke="#6366f1" stroke-width="5" stroke-linecap="round" fill="none"/>
+                                                    <circle cx="58" cy="28" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                                </svg>
+                                                <div class="text-[9px] font-mono text-cyan-300">NT-DV320</div>
+                                                <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Модуль отвода DV-320</div>
+                                                <div class="flex items-center justify-between mt-1.5">
+                                                    <span class="text-[11px] font-bold text-white">315 000 ₽</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">Под заказ</span>
+                                                </div>
+                                            </div>
+                                            <div class="site-prod-card">
+                                                <svg viewBox="0 0 120 46" class="w-full h-11 rounded-lg bg-[#060c18] mb-2" aria-hidden="true">
+                                                    <line x1="22" y1="8" x2="22" y2="40" stroke="#64748b" stroke-width="2.5"/><line x1="98" y1="8" x2="98" y2="40" stroke="#64748b" stroke-width="2.5"/>
+                                                    <line x1="22" y1="14" x2="98" y2="14" stroke="#38bdf8" stroke-width="2"/><line x1="22" y1="24" x2="98" y2="24" stroke="#38bdf8" stroke-width="2"/><line x1="22" y1="34" x2="98" y2="34" stroke="#38bdf8" stroke-width="2"/>
+                                                    <rect x="29" y="17" width="16" height="6" rx="1" fill="#10b981" fill-opacity="0.5"/><rect x="52" y="27" width="22" height="6" rx="1" fill="#6366f1" fill-opacity="0.5"/>
+                                                </svg>
+                                                <div class="text-[9px] font-mono text-cyan-300">NT-SR400</div>
+                                                <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Модульный стеллаж SR-400</div>
+                                                <div class="flex items-center justify-between mt-1.5">
+                                                    <span class="text-[11px] font-bold text-white">64 000 ₽</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">В наличии</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <!-- Mobile Telegram Mini App Mockup -->
+                            <button type="button" onclick="openInterfaceViewer(2)" class="lg:col-span-4 site-mock-btn group text-left flex justify-center focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр Telegram Mini App НордТех">
+                                <div class="site-phone w-full max-w-[270px]">
+                                    <div class="site-phone-top">
+                                        <span class="text-[10px] font-semibold text-white">Telegram · НордТех</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold">Mini App</span>
+                                    </div>
+                                    <div class="p-3 space-y-2.5 flex-1">
+                                        <div class="rounded-xl bg-[#0b1324] border border-white/[0.08] p-2.5">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-[9px] font-mono text-cyan-300">NT-RL200</span>
+                                                <span class="text-[9px] text-emerald-300 font-semibold">● В наличии</span>
+                                            </div>
+                                            <div class="text-xs font-bold text-white mt-0.5">Роликовый конвейер RL-200</div>
+                                            <div class="text-[10px] text-zinc-400 mt-0.5">3000 × 650 мм · до 42 м/мин</div>
+                                            <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.07]">
+                                                <span class="text-sm font-bold text-white">189 000 ₽</span>
+                                                <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 text-[10px] font-bold text-white">Запросить КП</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-1.5 text-[9px] text-zinc-300">
+                                            <div class="px-2 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07]">PDF-прайс A4</div>
+                                            <div class="px-2 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07]">Схема узлов</div>
+                                        </div>
+                                    </div>
+                                    <div class="site-phone-nav">
+                                        <span class="text-cyan-300 font-bold">Каталог</span>
+                                        <span>Схема</span>
+                                        <span>App</span>
+                                        <span>Прайс</span>
+                                        <span>Админ</span>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+</article>
 
                 <!-- Featured Showcase: MenuWall — Digital Signage Platform -->
                 <!-- Адрес лендинга меняется в одной строке в <script>: const MENUWALL_URL = '...' -->
@@ -806,6 +913,92 @@
                         </div>
                     </div>
                 
+
+                    <div class="mt-6 pt-6 border-t border-white/[0.08] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Как выглядит внутри · 2 экрана (демо)</span>
+                            <span class="text-[11px] text-zinc-400">Нажмите на экран, чтобы открыть крупнее</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <button type="button" onclick="openDashboardViewer(0)" class="dash-mock-btn group w-full text-left focus:outline-none focus:ring-2 focus:ring-emerald-400/60" aria-label="Открыть крупный вид экрана За день">
+                                <div class="text-[11px] font-medium text-zinc-300 mb-1.5 flex items-center justify-between">
+                                    <span>Экран 1 · Вкладка «За день»</span>
+                                    <span class="text-emerald-300 font-mono text-[10px]">fresh тема</span>
+                                </div>
+                                
+<div class="dash-mock text-left">
+  <div class="dash-mock-head">
+    <span class="dash-mock-brand">
+      <svg width="15" height="15" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="14" fill="#e7f5e9"/><path d="M11 15h17v13a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z" fill="#fff" stroke="#286746" stroke-width="2.4"/><path d="M14 23c4 3 8-4 12-1" fill="none" stroke="#71bd85" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>ТВОЁ КАФЕ · 26 ДЕК</span>
+    </span>
+    <span class="dash-mock-pill is-best">★ Лучший день</span>
+  </div>
+  <div class="dash-mock-hero">
+    <div>
+      <div class="dash-mock-lbl">Выручка за день</div>
+      <div class="dash-mock-big">87 136 ₽</div>
+      <div class="dash-mock-sub">Чистыми 81 456 ₽ · 150 чеков · ср. 581 ₽</div>
+    </div>
+    <span class="dash-mock-zoom">Увеличить ↗</span>
+  </div>
+  <div class="dash-mock-grid">
+    <div class="dash-mock-tile">
+      <div class="dash-mock-tlbl">Зал</div>
+      <div class="dash-mock-tval">69 475 ₽</div>
+      <div class="dash-mock-tsub">Касса 40 345 · Киоск 29 130</div>
+    </div>
+    <div class="dash-mock-tile">
+      <div class="dash-mock-tlbl">Яндекс Еда</div>
+      <div class="dash-mock-tval">15 792 ₽</div>
+      <div class="dash-mock-tsub">14 чеков · комиссия 36,0%</div>
+    </div>
+    <div class="dash-mock-tile">
+      <div class="dash-mock-tlbl">Онлайн-сайт</div>
+      <div class="dash-mock-tval">1 869 ₽</div>
+      <div class="dash-mock-tsub">Самовыв. 672 · Дост. 1 197</div>
+    </div>
+    <div class="dash-mock-tile">
+      <div class="dash-mock-tlbl">Сверка Сбер</div>
+      <div class="dash-mock-tval">33 936 ₽</div>
+      <div class="dash-mock-tsub">Δ расхождение 3 295 ₽</div>
+    </div>
+  </div>
+</div>
+
+                            </button>
+                            <button type="button" onclick="openDashboardViewer(1)" class="dash-mock-btn group w-full text-left focus:outline-none focus:ring-2 focus:ring-emerald-400/60" aria-label="Открыть крупный вид экрана Месяц и графики">
+                                <div class="text-[11px] font-medium text-zinc-300 mb-1.5 flex items-center justify-between">
+                                    <span>Экран 2 · «Месяц и графики»</span>
+                                    <span class="text-emerald-300 font-mono text-[10px]">27 рабочих дней</span>
+                                </div>
+                                
+<div class="dash-mock text-left">
+  <div class="dash-mock-head">
+    <span class="dash-mock-brand">
+      <svg width="15" height="15" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="14" fill="#e7f5e9"/><path d="M11 31V21M22 31V13M33 31V18" stroke="#286746" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>ДЕКАБРЬ 2026 · 27 ДНЕЙ</span>
+    </span>
+    <span class="dash-mock-pill">План 93,7%</span>
+  </div>
+  <div class="dash-mock-progress-row">
+    <span class="dash-mock-big" style="font-size:15px;">1 499 199 ₽ <span style="font-weight:500;color:#5d7367;font-size:11px;">/ 1 600 000 ₽</span></span>
+    <span class="dash-mock-zoom">Увеличить ↗</span>
+  </div>
+  <div class="dash-mock-track"><div class="dash-mock-fill" style="width:93.7%;"></div></div>
+  <div class="dash-mock-chart"><svg viewBox="0 0 360 88" class="w-full h-auto block" role="img" aria-label="Выручка по дням декабря 2026"><line x1="4" y1="29.9" x2="356" y2="29.9" stroke="#24815d" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="1"/><rect x="4.0" y="41.7" width="11.3" height="32.3" rx="2" fill="#4f9b78"><title>1 дек: 44 032 ₽</title></rect><text x="9.7" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">1</text><rect x="17.1" y="32.3" width="11.3" height="41.7" rx="2" fill="#d97706"><title>2 дек: 56 747 ₽</title></rect><rect x="30.2" y="32.0" width="11.3" height="42.0" rx="2" fill="#d97706"><title>3 дек: 57 193 ₽</title></rect><rect x="43.3" y="28.6" width="11.3" height="45.4" rx="2" fill="#16a34a"><title>4 дек: 61 805 ₽</title></rect><rect x="56.4" y="24.9" width="11.3" height="49.1" rx="2" fill="#16a34a"><title>5 дек: 66 891 ₽</title></rect><text x="62.1" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">5</text><rect x="69.5" y="36.5" width="11.3" height="37.5" rx="2" fill="#d97706"><title>6 дек: 51 041 ₽</title></rect><rect x="82.6" y="41.8" width="11.3" height="32.2" rx="2" fill="#4f9b78"><title>7 дек: 43 798 ₽</title></rect><rect x="95.7" y="43.1" width="11.3" height="30.9" rx="2" fill="#4f9b78"><title>8 дек: 42 012 ₽</title></rect><rect x="108.8" y="38.9" width="11.3" height="35.1" rx="2" fill="#4f9b78"><title>9 дек: 47 739 ₽</title></rect><rect x="121.9" y="29.3" width="11.3" height="44.7" rx="2" fill="#16a34a"><title>10 дек: 60 807 ₽</title></rect><text x="127.6" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">10</text><rect x="135.0" y="31.6" width="11.3" height="42.4" rx="2" fill="#d97706"><title>11 дек: 57 767 ₽</title></rect><rect x="148.1" y="25.3" width="11.3" height="48.7" rx="2" fill="#16a34a"><title>12 дек: 66 367 ₽</title></rect><rect x="161.2" y="29.1" width="11.3" height="44.9" rx="2" fill="#16a34a"><title>13 дек: 61 098 ₽</title></rect><rect x="174.3" y="41.6" width="11.3" height="32.4" rx="2" fill="#4f9b78"><title>14 дек: 44 077 ₽</title></rect><rect x="187.5" y="46.4" width="11.3" height="27.6" rx="2" fill="#dc2626"><title>15 дек: 37 548 ₽</title></rect><text x="193.1" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">15</text><rect x="200.6" y="39.4" width="11.3" height="34.6" rx="2" fill="#4f9b78"><title>16 дек: 47 110 ₽</title></rect><rect x="213.7" y="40.5" width="11.3" height="33.5" rx="2" fill="#4f9b78"><title>17 дек: 45 669 ₽</title></rect><rect x="226.8" y="27.6" width="11.3" height="46.4" rx="2" fill="#16a34a"><title>18 дек: 63 111 ₽</title></rect><rect x="239.9" y="10.3" width="11.3" height="63.7" rx="2" fill="#16a34a"><title>19 дек: 86 792 ₽</title></rect><rect x="253.0" y="15.4" width="11.3" height="58.6" rx="2" fill="#16a34a"><title>20 дек: 79 791 ₽</title></rect><text x="258.6" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">20</text><rect x="266.1" y="36.3" width="11.3" height="37.7" rx="2" fill="#d97706"><title>21 дек: 51 317 ₽</title></rect><rect x="279.2" y="43.4" width="11.3" height="30.6" rx="2" fill="#4f9b78"><title>22 дек: 41 632 ₽</title></rect><rect x="292.3" y="35.4" width="11.3" height="38.6" rx="2" fill="#d97706"><title>23 дек: 52 617 ₽</title></rect><rect x="305.4" y="38.0" width="11.3" height="36.0" rx="2" fill="#4f9b78"><title>24 дек: 49 078 ₽</title></rect><rect x="318.5" y="15.0" width="11.3" height="59.0" rx="2" fill="#16a34a"><title>25 дек: 80 349 ₽</title></rect><text x="324.1" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">25</text><rect x="331.6" y="10.0" width="11.3" height="64.0" rx="2" fill="#16a34a" stroke="#0f291e" stroke-width="1.3"><title>26 дек: 87 136 ₽</title></rect><text x="337.2" y="8.0" text-anchor="middle" font-size="7" font-weight="800" fill="#176544">★ 26</text><rect x="344.7" y="62.5" width="11.3" height="11.5" rx="2" fill="#dc2626"><title>27 дек: 15 676 ₽</title></rect><text x="350.3" y="85" text-anchor="middle" font-size="7" font-weight="700" fill="#5d7367">27</text></svg></div>
+  <div class="dash-mock-shares">
+    <span class="dash-share-chip"><i style="background:#16a34a;"></i>Зал 77,7%</span>
+    <span class="dash-share-chip"><i style="background:#d97706;"></i>Еда 16,1%</span>
+    <span class="dash-share-chip"><i style="background:#2563eb;"></i>Сайт 6,1%</span>
+    <span class="dash-share-lift">Киоск 571 ₽ vs 478 ₽ (+19,5%)</span>
+  </div>
+</div>
+
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="mt-6 pt-6 border-t border-white/[0.08]">
                         <div data-cafe-replay data-theme="dark" data-autoplay="true"></div>
                     </div>
@@ -965,7 +1158,7 @@
             <!-- Top Bar -->
             <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <div class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">Интерактивный просмотр · 5 экранов</div>
+                    <div id="iv-subtitle" class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">Интерактивный просмотр · 5 экранов</div>
                     <h3 id="iv-title" class="font-display text-base sm:text-lg font-semibold text-white truncate mt-0.5">Каталог с фильтрами</h3>
                 </div>
                 <button type="button" onclick="closeInterfaceViewer()" aria-label="Закрыть" class="shrink-0 w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300 hover:text-white flex items-center justify-center text-xl leading-none transition-colors">×</button>
@@ -989,7 +1182,7 @@
                         <span>Открыть живой мини-лендинг</span>
                         <span aria-hidden="true">↗</span>
                     </a>
-                    <button type="button" onclick="closeInterfaceViewer(); openModal('Корпоративный сайт-каталог + Mini App');" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 transition-all">
+                    <button id="iv-order-btn" type="button" onclick="closeInterfaceViewer(); openModal(currentViewerService);" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-zinc-200 transition-all">
                         Заказать такой
                     </button>
                 </div>
@@ -1071,10 +1264,121 @@
         </div>
     </div>
 
+    <!-- 8A. RESTORED FLOATING INTERACTIVE STICKERS (Orb, Drone, Chip) + Control Pill -->
+    <!-- Neural Orb / Планета -->
+    <div id="sticker-orb" class="neuro-sticker deco-sticker w-12 h-12 sm:w-[68px] sm:h-[68px]" role="button" tabindex="0" aria-label="Нейро-ядро — нажмите для совета" title="Потяни или нажми">
+        <div class="sticker-quote-bubble" role="status">
+            <span class="sq-text"></span>
+            <span class="sq-meta"><span class="sq-hint">клик — ещё</span><button type="button" class="sq-close" aria-label="Скрыть">×</button></span>
+        </div>
+        <div class="sticker-float relative w-full h-full" style="animation-duration:5.2s;">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible pointer-events-none">
+                <defs>
+                    <radialGradient id="orbCore" cx="38%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#a5f3fc"/>
+                        <stop offset="40%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#1e1b4b"/>
+                    </radialGradient>
+                </defs>
+                <!-- Back half ring -->
+                <ellipse cx="50" cy="50" rx="43" ry="14" transform="rotate(-22 50 50)" fill="none" stroke="rgba(165,243,252,0.45)" stroke-width="2" stroke-dasharray="6 4" class="orb-ring-spin"/>
+                <!-- Planet sphere -->
+                <circle cx="50" cy="50" r="24" fill="url(#orbCore)" stroke="rgba(103,232,249,0.7)" stroke-width="1.8"/>
+                <!-- Soft highlight arc -->
+                <path d="M36 41 A18 18 0 0 1 54 32" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Orbiting satellite -->
+                <g class="orb-sat-orbit">
+                    <circle cx="88" cy="36" r="4.5" fill="#fde047" stroke="#fff" stroke-width="1"/>
+                </g>
+                <!-- Front orbit ring -->
+                <ellipse cx="50" cy="50" rx="37" ry="11" transform="rotate(24 50 50)" fill="none" stroke="rgba(129,140,248,0.6)" stroke-width="1.6"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- AI Drone / ИИ-дрон с глазом, следящим за курсором -->
+    <div id="sticker-drone" class="neuro-sticker deco-sticker w-12 h-12 sm:w-[72px] sm:h-[72px]" role="button" tabindex="0" aria-label="ИИ-дрон — нажмите для инсайта" title="Потяни или нажми">
+        <div class="sticker-quote-bubble" role="status">
+            <span class="sq-text"></span>
+            <span class="sq-meta"><span class="sq-hint">клик — ещё</span><button type="button" class="sq-close" aria-label="Скрыть">×</button></span>
+        </div>
+        <div class="sticker-float relative w-full h-full" style="animation-duration:3.8s;">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible pointer-events-none">
+                <defs>
+                    <linearGradient id="droneHull" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#334155"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                </defs>
+                <!-- Left & Right Stabilizers -->
+                <path d="M12 48 L26 42 L26 56 L12 52 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+                <path d="M88 48 L74 42 L74 56 L88 52 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+                <!-- Rotor glow tips -->
+                <ellipse cx="14" cy="40" rx="8" ry="2.2" fill="#22d3ee" opacity="0.65" class="animate-pulse"/>
+                <ellipse cx="86" cy="40" rx="8" ry="2.2" fill="#22d3ee" opacity="0.65" class="animate-pulse"/>
+                <!-- Main Pod -->
+                <ellipse cx="50" cy="50" rx="26" ry="22" fill="url(#droneHull)" stroke="#67e8f9" stroke-width="2.2"/>
+                <!-- Visor Lens -->
+                <circle cx="50" cy="50" r="14" fill="#060b16" stroke="#22d3ee" stroke-width="1.5"/>
+                <!-- Tracking Pupil -->
+                <g id="drone-pupil">
+                    <circle cx="50" cy="50" r="6.2" fill="#22d3ee"/>
+                    <circle cx="50" cy="50" r="2.8" fill="#04131c"/>
+                    <circle cx="48" cy="47.8" r="1.4" fill="#fff"/>
+                </g>
+                <!-- Status LED -->
+                <circle cx="50" cy="24" r="2.5" fill="#34d399" class="animate-pulse"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- AI Spark Chip / Квантовый чип -->
+    <div id="sticker-chip" class="neuro-sticker deco-sticker w-11 h-11 sm:w-[64px] sm:h-[64px]" role="button" tabindex="0" aria-label="Квантовый чип — нажмите для факта" title="Потяни или нажми">
+        <div class="sticker-quote-bubble" role="status">
+            <span class="sq-text"></span>
+            <span class="sq-meta"><span class="sq-hint">клик — ещё</span><button type="button" class="sq-close" aria-label="Скрыть">×</button></span>
+        </div>
+        <div class="sticker-float relative w-full h-full" style="animation-duration:4.6s;">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible pointer-events-none">
+                <defs>
+                    <linearGradient id="chipBody" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1e1b4b"/>
+                        <stop offset="100%" stop-color="#0b1120"/>
+                    </linearGradient>
+                    <linearGradient id="chipEdge" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#34d399"/>
+                        <stop offset="100%" stop-color="#22d3ee"/>
+                    </linearGradient>
+                </defs>
+                <g transform="rotate(-10 50 50)">
+                    <!-- Circuit Pins -->
+                    <g stroke="#34d399" stroke-width="3" stroke-linecap="round" opacity="0.85">
+                        <line x1="32" y1="15" x2="32" y2="26"/><line x1="50" y1="15" x2="50" y2="26"/><line x1="68" y1="15" x2="68" y2="26"/>
+                        <line x1="32" y1="74" x2="32" y2="85"/><line x1="50" y1="74" x2="50" y2="85"/><line x1="68" y1="74" x2="68" y2="85"/>
+                        <line x1="15" y1="34" x2="26" y2="34"/><line x1="15" y1="50" x2="26" y2="50"/><line x1="15" y1="66" x2="26" y2="66"/>
+                        <line x1="74" y1="34" x2="85" y2="34"/><line x1="74" y1="50" x2="85" y2="50"/><line x1="74" y1="66" x2="85" y2="66"/>
+                    </g>
+                    <!-- Chip Body -->
+                    <rect x="24" y="24" width="52" height="52" rx="12" fill="url(#chipBody)" stroke="url(#chipEdge)" stroke-width="2.6"/>
+                    <rect x="34" y="34" width="32" height="32" rx="7" fill="#091322" stroke="rgba(52,211,153,0.45)" stroke-width="1.4"/>
+                    <!-- Spark Icon -->
+                    <path d="M50 38 L53 47 L62 50 L53 53 L50 62 L47 53 L38 50 L47 47 Z" fill="#34d399" class="chip-spark-pulse"/>
+                </g>
+                <circle cx="80" cy="20" r="3" fill="#fde047" class="animate-ping" style="animation-duration:3s;"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Compact Sticker Control Bar (bottom-left) -->
+    <div id="stickers-ctrl" class="stickers-ctrl" role="region" aria-label="Управление стикерами">
+        <button type="button" id="stickers-toggle-btn" class="sc-btn" title="Скрыть или показать декоративные стикеры">Скрыть</button>
+        <button type="button" id="stickers-reset-btn" class="sc-btn sc-icon" title="Вернуть все стикеры на места" aria-label="Сбросить позиции стикеров">↺</button>
+    </div>
+
     <!-- 8. SINGLE DRAGGABLE & CLICKABLE ROBOT WIDGET → LAYERO FEEDBACK API -->
     <div id="sticker-bot" class="neuro-sticker w-16 h-16 sm:w-20 sm:h-20" role="button" tabindex="0" aria-label="Оставить заявку или вопрос" aria-expanded="false">
         <div id="bot-bubble" class="bot-bubble" role="status">
-            <span>Есть вопрос? Напишите мне</span>
+            <span id="bot-bubble-text">Есть вопрос? Напишите мне</span>
             <button type="button" id="bot-bubble-close" aria-label="Скрыть подсказку" class="text-zinc-400 hover:text-white leading-none text-sm pl-1">×</button>
         </div>
         <div class="sticker-float relative w-full h-full">
@@ -1830,6 +2134,19 @@
 
             // Initialize position & gentle first greeting bubble
             placeBotInitial();
+            const botHooks = [
+                'Есть вопрос? Напишите мне',
+                'Посчитаем запуск под вас за 15 мин',
+                'Нужен бот, Mini App или дашборд?',
+                'Заявка улетает сразу на почту и в чат'
+            ];
+            let botHookIdx = 0;
+            const botBubbleTextEl = document.getElementById('bot-bubble-text');
+            setInterval(() => {
+                if (bubbleDismissed || isOpen || !botBubbleTextEl) return;
+                botHookIdx = (botHookIdx + 1) % botHooks.length;
+                botBubbleTextEl.textContent = botHooks[botHookIdx];
+            }, 9000);
             setTimeout(() => showBubble(7000), 3000);
         })();
 
@@ -2128,22 +2445,131 @@
             }
         ];
 
+        const DASH_SCREENS = [
+            {
+                pill: '1. За день (26 дек)',
+                title: 'Вкладка «За день» · лучший день декабря (демо)',
+                render: () => `
+                    <div class="dash-mock p-4 sm:p-5 text-left">
+                        <div class="dash-mock-head" style="margin-bottom:12px;">
+                            <span class="dash-mock-brand" style="font-size:13px;">
+                                <svg width="20" height="20" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="14" fill="#e7f5e9"/><path d="M11 15h17v13a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z" fill="#fff" stroke="#286746" stroke-width="2.4"/><path d="M14 23c4 3 8-4 12-1" fill="none" stroke="#71bd85" stroke-width="2.2" stroke-linecap="round"/></svg>
+                                <span>ДАШБОРД «ТВОЁ КАФЕ» · 26 ДЕКАБРЯ 2026</span>
+                            </span>
+                            <span class="dash-mock-pill is-best">★ Лучший день</span>
+                        </div>
+                        <div class="dash-mock-hero" style="margin-bottom:12px;padding:12px 14px;">
+                            <div>
+                                <div class="dash-mock-lbl">Валовая выручка за смену №248</div>
+                                <div class="dash-mock-big" style="font-size:26px;">87 136 ₽</div>
+                                <div class="dash-mock-sub" style="font-size:12px;">Чистая выручка: 81 456 ₽ · 150 чеков · средний чек 581 ₽</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="dash-mock-tile" style="padding:12px;">
+                                <div class="dash-mock-tlbl">Зал (касса + киоск)</div>
+                                <div class="dash-mock-tval" style="font-size:18px;">69 475 ₽</div>
+                                <div class="dash-mock-tsub" style="font-size:11px;">134 чека · ср. 518 ₽ · Касса 40 345 ₽ (81) · Киоск 29 130 ₽ (53, доля 41,9%)</div>
+                            </div>
+                            <div class="dash-mock-tile" style="padding:12px;">
+                                <div class="dash-mock-tlbl">Яндекс Еда (доставка)</div>
+                                <div class="dash-mock-tval" style="font-size:18px;">15 792 ₽</div>
+                                <div class="dash-mock-tsub" style="font-size:11px;">14 чеков · ср. 1 128 ₽ · комиссия 5 680 ₽ (36,0%) · к выплате 10 112 ₽</div>
+                            </div>
+                            <div class="dash-mock-tile" style="padding:12px;">
+                                <div class="dash-mock-tlbl">Онлайн-сайт</div>
+                                <div class="dash-mock-tval" style="font-size:18px;">1 869 ₽</div>
+                                <div class="dash-mock-tsub" style="font-size:11px;">2 заказа · ср. 934 ₽ · самовывоз 672 ₽ · доставка 1 197 ₽</div>
+                            </div>
+                            <div class="dash-mock-tile" style="padding:12px;">
+                                <div class="dash-mock-tlbl">Сверка банка (Сбер)</div>
+                                <div class="dash-mock-tval" style="font-size:18px;">33 936 ₽</div>
+                                <div class="dash-mock-tsub" style="font-size:11px;">Безнал в кассе: 37 230 ₽ · расхождение Δ 3 295 ₽</div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-[#4b6356] mt-3">Обезличенные демо-данные из проекта demo.1neuro.ru (оформление fresh).</p>
+                    </div>`
+            },
+            {
+                pill: '2. Месяц и графики',
+                title: 'Декабрь 2026 · план, 27 рабочих дней и доли каналов',
+                render: () => `
+                    <div class="dash-mock p-4 sm:p-5 text-left space-y-3">
+                        <div class="dash-mock-head">
+                            <span class="dash-mock-brand" style="font-size:13px;">
+                                <svg width="20" height="20" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="14" fill="#e7f5e9"/><path d="M11 31V21M22 31V13M33 31V18" stroke="#286746" stroke-width="4" stroke-linecap="round"/></svg>
+                                <span>ДЕКАБРЬ 2026 · 27 РАБОЧИХ ДНЕЙ</span>
+                            </span>
+                            <span class="dash-mock-pill">Выполнено 93,7%</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <span class="dash-mock-big" style="font-size:22px;">1 499 199 ₽ <span style="font-size:13px;font-weight:500;color:#5d7367;">из 1 600 000 ₽</span></span>
+                                <span style="font-size:12px;font-weight:700;color:#176544;">Прогноз месяца: 1 721 302 ₽</span>
+                            </div>
+                            <div class="dash-mock-track" style="height:9px;margin-top:6px;"><div class="dash-mock-fill" style="width:93.7%;"></div></div>
+                        </div>
+                        <div class="dash-mock-chart" style="padding:10px 10px 6px;"><svg viewBox="0 0 560 148" class="w-full h-auto block" role="img" aria-label="Выручка по дням декабря 2026"><line x1="4" y1="50.7" x2="556" y2="50.7" stroke="#24815d" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="1"/><rect x="4.0" y="72.4" width="18.3" height="59.6" rx="2" fill="#4f9b78"><title>1 дек: 44 032 ₽</title></rect><text x="13.2" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">1</text><rect x="24.5" y="55.2" width="18.3" height="76.8" rx="2" fill="#d97706"><title>2 дек: 56 747 ₽</title></rect><rect x="45.1" y="54.5" width="18.3" height="77.5" rx="2" fill="#d97706"><title>3 дек: 57 193 ₽</title></rect><rect x="65.6" y="48.3" width="18.3" height="83.7" rx="2" fill="#16a34a"><title>4 дек: 61 805 ₽</title></rect><rect x="86.1" y="41.4" width="18.3" height="90.6" rx="2" fill="#16a34a"><title>5 дек: 66 891 ₽</title></rect><text x="95.3" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">5</text><rect x="106.6" y="62.9" width="18.3" height="69.1" rx="2" fill="#d97706"><title>6 дек: 51 041 ₽</title></rect><rect x="127.2" y="72.7" width="18.3" height="59.3" rx="2" fill="#4f9b78"><title>7 дек: 43 798 ₽</title></rect><rect x="147.7" y="75.1" width="18.3" height="56.9" rx="2" fill="#4f9b78"><title>8 дек: 42 012 ₽</title></rect><rect x="168.2" y="67.4" width="18.3" height="64.6" rx="2" fill="#4f9b78"><title>9 дек: 47 739 ₽</title></rect><rect x="188.7" y="49.7" width="18.3" height="82.3" rx="2" fill="#16a34a"><title>10 дек: 60 807 ₽</title></rect><text x="197.9" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">10</text><rect x="209.3" y="53.8" width="18.3" height="78.2" rx="2" fill="#d97706"><title>11 дек: 57 767 ₽</title></rect><rect x="229.8" y="42.1" width="18.3" height="89.9" rx="2" fill="#16a34a"><title>12 дек: 66 367 ₽</title></rect><rect x="250.3" y="49.3" width="18.3" height="82.7" rx="2" fill="#16a34a"><title>13 дек: 61 098 ₽</title></rect><rect x="270.8" y="72.3" width="18.3" height="59.7" rx="2" fill="#4f9b78"><title>14 дек: 44 077 ₽</title></rect><rect x="291.4" y="81.2" width="18.3" height="50.8" rx="2" fill="#dc2626"><title>15 дек: 37 548 ₽</title></rect><text x="300.5" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">15</text><rect x="311.9" y="68.2" width="18.3" height="63.8" rx="2" fill="#4f9b78"><title>16 дек: 47 110 ₽</title></rect><rect x="332.4" y="70.2" width="18.3" height="61.8" rx="2" fill="#4f9b78"><title>17 дек: 45 669 ₽</title></rect><rect x="352.9" y="46.5" width="18.3" height="85.5" rx="2" fill="#16a34a"><title>18 дек: 63 111 ₽</title></rect><rect x="373.5" y="14.5" width="18.3" height="117.5" rx="2" fill="#16a34a"><title>19 дек: 86 792 ₽</title></rect><rect x="394.0" y="23.9" width="18.3" height="108.1" rx="2" fill="#16a34a"><title>20 дек: 79 791 ₽</title></rect><text x="403.2" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">20</text><rect x="414.5" y="62.5" width="18.3" height="69.5" rx="2" fill="#d97706"><title>21 дек: 51 317 ₽</title></rect><rect x="435.0" y="75.6" width="18.3" height="56.4" rx="2" fill="#4f9b78"><title>22 дек: 41 632 ₽</title></rect><rect x="455.6" y="60.7" width="18.3" height="71.3" rx="2" fill="#d97706"><title>23 дек: 52 617 ₽</title></rect><rect x="476.1" y="65.5" width="18.3" height="66.5" rx="2" fill="#4f9b78"><title>24 дек: 49 078 ₽</title></rect><rect x="496.6" y="23.2" width="18.3" height="108.8" rx="2" fill="#16a34a"><title>25 дек: 80 349 ₽</title></rect><text x="505.8" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">25</text><rect x="517.1" y="14.0" width="18.3" height="118.0" rx="2" fill="#16a34a" stroke="#0f291e" stroke-width="1.3"><title>26 дек: 87 136 ₽</title></rect><text x="526.3" y="11.0" text-anchor="middle" font-size="8" font-weight="800" fill="#176544">★ 26</text><rect x="537.7" y="110.8" width="18.3" height="21.2" rx="2" fill="#dc2626"><title>27 дек: 15 676 ₽</title></rect><text x="546.8" y="145" text-anchor="middle" font-size="8" font-weight="700" fill="#5d7367">27</text></svg></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="dash-mock-shares">
+                                <span class="dash-share-chip"><i style="background:#16a34a;"></i>Зал: 1 165 598 ₽ (77,7%)</span>
+                                <span class="dash-share-chip"><i style="background:#d97706;"></i>Яндекс Еда: 241 888 ₽ (16,1%)</span>
+                                <span class="dash-share-chip"><i style="background:#2563eb;"></i>Онлайн-сайт: 91 713 ₽ (6,1%)</span>
+                            </div>
+                            <span class="dash-share-lift" style="font-size:11px;">Киоск 571 ₽ (672) vs Касса 478 ₽ (1 637) · +19,5%</span>
+                        </div>
+                    </div>`
+            }
+        ];
+
         let ivIndex = 0;
+        let currentViewerMode = 'catalog';
+        let currentViewerService = 'Корпоративный сайт-каталог + Mini App';
         const ivModal = document.getElementById('interface-viewer-modal');
 
+        function activeViewerScreens() {
+            return currentViewerMode === 'dashboard' ? DASH_SCREENS : IV_SCREENS;
+        }
+
         function renderInterfaceViewer() {
-            const s = IV_SCREENS[ivIndex];
+            const list = activeViewerScreens();
+            const s = list[ivIndex];
             document.getElementById('iv-title').textContent = s.title;
-            document.getElementById('iv-counter').textContent = `${ivIndex + 1} / ${IV_SCREENS.length}`;
-            document.getElementById('iv-full-link').href = CATALOG_DEMO_URL + s.hash;
+            document.getElementById('iv-counter').textContent = `${ivIndex + 1} / ${list.length}`;
+            const subEl = document.getElementById('iv-subtitle');
+            const fullLink = document.getElementById('iv-full-link');
+            if (currentViewerMode === 'dashboard') {
+                if (subEl) subEl.textContent = 'Интерфейсы демо-дашборда · 2 экрана';
+                fullLink.href = DEMO_CAFE_URL;
+                fullLink.target = '_blank';
+                fullLink.rel = 'noopener noreferrer';
+                fullLink.innerHTML = '<span>Открыть живое демо</span><span aria-hidden="true">↗</span>';
+                currentViewerService = 'Дашборды и автоматизация';
+            } else {
+                if (subEl) subEl.textContent = 'Интерактивный просмотр · 5 экранов';
+                fullLink.href = CATALOG_DEMO_URL + (s.hash || '');
+                fullLink.removeAttribute('target');
+                fullLink.removeAttribute('rel');
+                fullLink.innerHTML = '<span>Открыть живой мини-лендинг</span><span aria-hidden="true">↗</span>';
+                currentViewerService = 'Корпоративный сайт-каталог + Mini App';
+            }
             document.getElementById('iv-stage').innerHTML = s.render();
-            document.getElementById('iv-pills').innerHTML = IV_SCREENS.map((item, i) => `
-                <button type="button" onclick="openInterfaceViewer(${i})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${i === ivIndex ? 'bg-cyan-500/20 border-cyan-400/40 text-cyan-200' : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white'}">${item.pill}</button>
+            document.getElementById('iv-pills').innerHTML = list.map((item, i) => `
+                <button type="button" onclick="currentViewerMode==='dashboard'?openDashboardViewer(${i}):openInterfaceViewer(${i})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${i === ivIndex ? 'bg-cyan-500/20 border-cyan-400/40 text-cyan-200' : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white'}">${item.pill}</button>
             `).join('');
         }
 
         function openInterfaceViewer(index = 0) {
+            currentViewerMode = 'catalog';
             ivIndex = (index + IV_SCREENS.length) % IV_SCREENS.length;
+            renderInterfaceViewer();
+            ivModal.classList.remove('hidden');
+            ivModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function openDashboardViewer(index = 0) {
+            currentViewerMode = 'dashboard';
+            ivIndex = (index + DASH_SCREENS.length) % DASH_SCREENS.length;
             renderInterfaceViewer();
             ivModal.classList.remove('hidden');
             ivModal.classList.add('flex');
@@ -2155,7 +2581,8 @@
             document.body.style.overflow = '';
         }
         function stepInterfaceViewer(delta) {
-            ivIndex = (ivIndex + delta + IV_SCREENS.length) % IV_SCREENS.length;
+            const list = activeViewerScreens();
+            ivIndex = (ivIndex + delta + list.length) % list.length;
             renderInterfaceViewer();
         }
         ivModal.addEventListener('click', e => {
@@ -2399,6 +2826,413 @@
   document.querySelectorAll('[data-cafe-replay]').forEach(el => {
     mountReplayWidget(el, { autoplay: el.dataset.autoplay === 'true' });
   });
+})();
+</script>
+<style>
+    /* --- v15: Decorative Stickers, Quotes, Control Pill, Dashboard & Site Mockups --- */
+    .bot-bubble {
+      max-width: min(235px, calc(100vw - 92px)) !important;
+      white-space: normal !important;
+      line-height: 1.3;
+    }
+    .deco-sticker.is-hidden { opacity: 0 !important; pointer-events: none !important; transform: scale(0.6) !important; }
+    .sticker-quote-bubble {
+      position: absolute;
+      right: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      width: max-content;
+      max-width: min(225px, calc(100vw - 90px));
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(10, 17, 32, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #f4f4f5;
+      font-size: 11.5px;
+      line-height: 1.35;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
+      z-index: 65;
+    }
+    .sticker-quote-bubble.flip-right {
+      right: auto; left: calc(100% + 8px);
+      transform: translateY(-50%) translateX(-6px);
+    }
+    .sticker-quote-bubble.visible {
+      opacity: 1; pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+    .sq-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px; color: #67e8f9;
+    }
+    .sq-close {
+      color: #94a3b8; font-size: 14px; line-height: 1; padding: 0 2px; cursor: pointer;
+      background: none; border: none;
+    }
+    .sq-close:hover { color: #ffffff; }
+    @keyframes orb-spin { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
+    .orb-ring-spin { animation: orb-spin 4s linear infinite; }
+    @keyframes sat-orbit {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-74px, 28px) scale(0.75); }
+    }
+    .orb-sat-orbit { animation: sat-orbit 6s ease-in-out infinite; transform-box: fill-box; }
+    @keyframes chip-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 0 6px #34d399); }
+    }
+    .chip-spark-pulse { transform-origin: center; transform-box: fill-box; animation: chip-pulse 2.2s ease-in-out infinite; }
+    @keyframes drone-scan {
+      0%, 100% { transform: translate(0, 0); }
+      30% { transform: translate(4px, -2px); }
+      70% { transform: translate(-4px, 2px); }
+    }
+    #drone-pupil { transition: transform 0.12s ease-out; transform-box: fill-box; }
+    #drone-pupil.auto-scan { animation: drone-scan 4.5s ease-in-out infinite; }
+    .stickers-ctrl {
+      position: fixed; left: 12px; bottom: 14px; z-index: 47;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 999px;
+      background: rgba(10, 15, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .sc-btn {
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      color: #cbd5e1; background: transparent; border: none; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sc-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+    .sc-icon { width: 26px; height: 26px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+    @media (max-width: 639px) {
+      .stickers-ctrl { left: 10px; bottom: 12px; }
+      .sc-btn { font-size: 10px; padding: 4px 8px; }
+    }
+
+    /* --- Light "fresh" theme Dashboard Mockups inside #cafe-demo & Modal --- */
+    .dash-mock-btn { display: block; border-radius: 16px; transition: transform 0.18s ease; }
+    .dash-mock-btn:hover { transform: translateY(-2px); }
+    .dash-mock {
+      background: #f4f8f5;
+      color: #1d3027;
+      border: 1.5px solid #cde0d3;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .dash-mock-btn:hover .dash-mock { border-color: #34d399; }
+    .dash-mock-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid #dce8e0;
+    }
+    .dash-mock-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: #1b3829; letter-spacing: 0.01em; }
+    .dash-mock-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #e4f2e8; color: #176544; border: 1px solid #c0dcc8; white-space: nowrap;
+    }
+    .dash-mock-pill.is-best { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .dash-mock-hero {
+      background: #ffffff; border: 1px solid #dce8e0; border-radius: 12px;
+      padding: 9px 11px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dash-mock-lbl { font-size: 10px; color: #5b7265; font-weight: 600; }
+    .dash-mock-big { font-size: 20px; font-weight: 800; color: #143325; line-height: 1.15; }
+    .dash-mock-sub { font-size: 10px; color: #4d6458; margin-top: 2px; }
+    .dash-mock-zoom { font-size: 10px; font-weight: 700; color: #176544; white-space: nowrap; flex-shrink: 0; }
+    .dash-mock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .dash-mock-tile { background: #ffffff; border: 1px solid #dce8e0; border-radius: 10px; padding: 7px 9px; min-width: 0; }
+    .dash-mock-tlbl { font-size: 9.5px; color: #5b7265; font-weight: 650; }
+    .dash-mock-tval { font-size: 13px; font-weight: 800; color: #143325; line-height: 1.25; }
+    .dash-mock-tsub { font-size: 9px; color: #5b7265; line-height: 1.25; margin-top: 1px; }
+    .dash-mock-progress-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+    .dash-mock-track { width: 100%; height: 6px; border-radius: 999px; background: #dce8e0; overflow: hidden; margin-bottom: 8px; }
+    .dash-mock-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #24815d, #10b981); }
+    .dash-mock-chart { background: #ffffff; border: 1px solid #dce8e0; border-radius: 10px; padding: 5px 6px 2px; margin-bottom: 7px; }
+    .dash-mock-shares { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .dash-share-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9.5px; font-weight: 700; color: #1f3b2c;
+      background: #ffffff; border: 1px solid #d7e4db; border-radius: 999px; padding: 2px 7px;
+    }
+    .dash-share-chip i { width: 6px; height: 6px; border-radius: 999px; display: inline-block; }
+    .dash-share-lift { font-size: 9.5px; font-weight: 700; color: #176544; background: #e1f3e7; padding: 2px 7px; border-radius: 999px; }
+
+    /* --- Site Catalog & Telegram Mini App Mockups inside #miniapp-catalog --- */
+    .site-mock-btn { display: block; width: 100%; border-radius: 16px; transition: transform 0.18s ease; }
+    .site-mock-btn:hover { transform: translateY(-2px); }
+    .site-browser {
+      background: #070d19; border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42); height: 100%;
+    }
+    .site-mock-btn:hover .site-browser, .site-mock-btn:hover .site-phone { border-color: rgba(34, 211, 238, 0.7); }
+    .site-browser-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; background: #0f172a; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .site-url {
+      flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; color: #94a3b8; background: #070d19; border-radius: 6px; padding: 2px 8px;
+    }
+    .site-prod-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 8px; min-width: 0;
+    }
+    .site-phone {
+      background: #070c17; border: 2px solid rgba(34, 211, 238, 0.35); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); height: 100%;
+    }
+    .site-phone-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; background: #0f172a; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .site-phone-nav {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      text-align: center; font-size: 8.5px; color: #94a3b8;
+      padding: 7px 4px; background: #0c1322; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 480px) {
+      .dash-mock-big { font-size: 18px; }
+      .dash-mock-tval { font-size: 12px; }
+    }
+</style>
+<script>
+(function initDecoStickers() {
+  const specs = [
+    {
+      id: 'sticker-orb',
+      quotes: [
+        'Данные не врут — когда они собраны в одном экране',
+        'Один раз настроили автосбор — минус 20 часов рутины в месяц',
+        'Пока команда отдыхает, бот уже ответил клиентам',
+        'Нейросеть не заменит людей — она заберёт скучные таблицы',
+        'Каждый ручной Excel — тихий вор вашей прибыли'
+      ],
+      defaultPos: (vw, vh, sz) => vw >= 1024 ? { x: 20, y: 126 } : { x: 10, y: 92 }
+    },
+    {
+      id: 'sticker-drone',
+      quotes: [
+        'Сканирую процессы… Нашёл 3 лишние таблицы!',
+        'Киоск самообслуживания поднимает средний чек на ~19%',
+        'Отслеживаю выручку по каналам в реальном времени',
+        'Клиент уходит, если ждать ответа дольше 5 минут',
+        'Автосверка с банком — 0 потерянных рублей'
+      ],
+      defaultPos: (vw, vh, sz) => vw >= 1024 ? { x: vw - sz - 22, y: 132 } : { x: vw - sz - 10, y: 104 }
+    },
+    {
+      id: 'sticker-chip',
+      quotes: [
+        'Запуск MVP за 7–14 дней вместо полугода',
+        'Excel + Python = живой дашборд прямо в телефоне',
+        'Небольшая автоматизация сегодня — большой отрыв завтра',
+        'Скорость внедрения важнее идеального ТЗ',
+        'Mini App в Telegram: клиент в 1 тапе от заказа'
+      ],
+      defaultPos: (vw, vh, sz) => vw >= 1024 ? { x: 20, y: vh - sz - 105 } : { x: 10, y: vh - sz - 68 }
+    }
+  ];
+
+  const toggleBtn = document.getElementById('stickers-toggle-btn');
+  const resetBtn = document.getElementById('stickers-reset-btn');
+  const pupil = document.getElementById('drone-pupil');
+  const activeTimers = new Map();
+  let decoHidden = false;
+  try { decoHidden = localStorage.getItem('neuro_deco_hidden') === '1'; } catch (_) {}
+
+  function getSize(el) {
+    return el.getBoundingClientRect().width || (window.innerWidth < 640 ? 48 : 68);
+  }
+  function clampPos(x, y, sz) {
+    const pad = 10;
+    return {
+      x: Math.max(pad, Math.min(window.innerWidth - sz - pad, x)),
+      y: Math.max(72, Math.min(window.innerHeight - sz - pad, y))
+    };
+  }
+  function updateBubbleSide(el) {
+    const b = el.querySelector('.sticker-quote-bubble');
+    if (!b) return;
+    const rect = el.getBoundingClientRect();
+    const onLeft = (rect.left + rect.width / 2) < window.innerWidth / 2;
+    b.classList.toggle('flip-right', onLeft);
+  }
+  function hideAllDecoBubbles(exceptId) {
+    specs.forEach(s => {
+      if (s.id === exceptId) return;
+      const el = document.getElementById(s.id);
+      const b = el && el.querySelector('.sticker-quote-bubble');
+      if (b) b.classList.remove('visible');
+      clearTimeout(activeTimers.get(s.id));
+    });
+  }
+  function applyVisibility() {
+    specs.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) el.classList.toggle('is-hidden', decoHidden);
+    });
+    if (decoHidden) hideAllDecoBubbles(null);
+    if (toggleBtn) toggleBtn.textContent = decoHidden ? 'Стикеры' : 'Скрыть';
+  }
+  function placeDefault(spec) {
+    const el = document.getElementById(spec.id);
+    if (!el) return;
+    const sz = getSize(el);
+    const p = spec.defaultPos(window.innerWidth, window.innerHeight, sz);
+    const c = clampPos(p.x, p.y, sz);
+    el.style.left = c.x + 'px';
+    el.style.top = c.y + 'px';
+    updateBubbleSide(el);
+  }
+
+  specs.forEach(spec => {
+    const el = document.getElementById(spec.id);
+    if (!el) return;
+    const bubble = el.querySelector('.sticker-quote-bubble');
+    const textEl = el.querySelector('.sq-text');
+    const closeBtn = el.querySelector('.sq-close');
+    let qIdx = -1;
+
+    function cycleQuote() {
+      hideAllDecoBubbles(spec.id);
+      qIdx = (qIdx + 1) % spec.quotes.length;
+      if (textEl) textEl.textContent = spec.quotes[qIdx];
+      updateBubbleSide(el);
+      if (bubble) bubble.classList.add('visible');
+      clearTimeout(activeTimers.get(spec.id));
+      activeTimers.set(spec.id, setTimeout(() => {
+        if (bubble) bubble.classList.remove('visible');
+      }, 6500));
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (bubble) bubble.classList.remove('visible');
+        clearTimeout(activeTimers.get(spec.id));
+      });
+    }
+
+    let down = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0, lx = 0;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.sticker-quote-bubble')) return;
+      down = true; moved = false;
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      const r = el.getBoundingClientRect();
+      ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY; lx = e.clientX;
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) > 6) {
+        moved = true;
+        el.classList.add('dragging');
+        if (bubble) bubble.classList.remove('visible');
+      }
+      if (!moved) return;
+      const vx = e.clientX - lx; lx = e.clientX;
+      const next = clampPos(ox + dx, oy + dy, getSize(el));
+      el.style.left = next.x + 'px';
+      el.style.top = next.y + 'px';
+      const tilt = Math.max(-14, Math.min(14, vx * 1.2));
+      el.style.transform = `scale(1.06) rotate(${tilt}deg)`;
+    });
+    function finish(e) {
+      if (!down) return;
+      down = false;
+      el.classList.remove('dragging');
+      el.style.transform = '';
+      try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+      updateBubbleSide(el);
+      if (!moved) cycleQuote();
+    }
+    el.addEventListener('pointerup', finish);
+    el.addEventListener('pointercancel', finish);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleQuote();
+      }
+    });
+
+    placeDefault(spec);
+  });
+
+  // Drone eye cursor tracking (fallback smooth scan on touch devices)
+  if (pupil) {
+    let hasFinePointer = false;
+    try { hasFinePointer = window.matchMedia('(pointer: fine)').matches; } catch (_) {}
+    if (!hasFinePointer) {
+      pupil.classList.add('auto-scan');
+    } else {
+      let idleTimer = null;
+      pupil.classList.add('auto-scan');
+      window.addEventListener('pointermove', (e) => {
+        const drone = document.getElementById('sticker-drone');
+        if (!drone || decoHidden) return;
+        const r = drone.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const ang = Math.atan2(e.clientY - cy, e.clientX - cx);
+        const dist = Math.min(5.2, Math.hypot(e.clientX - cx, e.clientY - cy) / 28);
+        pupil.classList.remove('auto-scan');
+        pupil.style.transform = `translate(${(Math.cos(ang) * dist).toFixed(1)}px, ${(Math.sin(ang) * dist).toFixed(1)}px)`;
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          pupil.style.transform = '';
+          pupil.classList.add('auto-scan');
+        }, 4000);
+      }, { passive: true });
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      decoHidden = !decoHidden;
+      try { localStorage.setItem('neuro_deco_hidden', decoHidden ? '1' : '0'); } catch (_) {}
+      applyVisibility();
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      decoHidden = false;
+      try { localStorage.setItem('neuro_deco_hidden', '0'); } catch (_) {}
+      applyVisibility();
+      specs.forEach(placeDefault);
+      const bot = document.getElementById('sticker-bot');
+      if (bot) {
+        const sz = window.innerWidth < 640 ? 64 : 80;
+        const c = clampPos(window.innerWidth - sz - 20, window.innerHeight - sz - 22, sz);
+        bot.style.left = c.x + 'px';
+        bot.style.top = c.y + 'px';
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    specs.forEach(spec => {
+      const el = document.getElementById(spec.id);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const c = clampPos(r.left, r.top, getSize(el));
+      el.style.left = c.x + 'px';
+      el.style.top = c.y + 'px';
+      updateBubbleSide(el);
+    });
+  });
+
+  applyVisibility();
 })();
 </script>
 </body>
