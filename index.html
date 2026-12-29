@@ -531,24 +531,6 @@
                 </div>
             </div>
         </section>
-
-
-        <!-- Interactive Month Replay Demo (real cafe-dashboard data) -->
-        <section id="replay-demo" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/[0.06]">
-            <div class="max-w-6xl mx-auto space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Живая демонстрация</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white mt-1">Анимация месяца · «Твоё кафе»</h2>
-                    </div>
-                    <p class="text-xs sm:text-sm text-zinc-400 max-w-md">
-                        Автопрокрутка и перемотка по реальным данным 5 месяцев из демо-дашборда: кликайте по дням, меняйте скорость и месяц.
-                    </p>
-                </div>
-                <div data-cafe-replay data-theme="dark" data-autoplay="true"></div>
-            </div>
-        </section>
-
         <!-- 4. INTERACTIVE CASES SHOWCASE -->
         <section id="cases" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/[0.06]">
             <div class="max-w-6xl mx-auto">
@@ -823,7 +805,11 @@
                             </div>
                         </div>
                     </div>
-                </article>
+                
+                    <div class="mt-6 pt-6 border-t border-white/[0.08]">
+                        <div data-cafe-replay data-theme="dark" data-autoplay="true"></div>
+                    </div>
+</article>
             </div>
         </section>
 
@@ -2193,129 +2179,127 @@
         } catch (_) {}
     </script>
 <style>
-    /* --- 1Neuro Month Replay Widget (real demo data, no external libs) --- */
+    /* --- Mobile overflow guard + Динамика по дням (high-contrast dark) --- */
+    html, body { max-width: 100%; overflow-x: clip; }
+    main, section, article { max-width: 100%; }
     .replay-card {
-      border-radius: 20px;
-      background: rgba(8, 13, 24, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 18px;
+      background: #0a1220;
+      border: 1px solid rgba(52, 211, 153, 0.28);
       padding: 16px;
-      color: #f4f4f5;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-    .replay-card.is-light {
-      background: #ffffff;
-      color: #16261e;
-      border-color: rgba(25, 77, 55, 0.16);
-      box-shadow: 0 8px 24px rgba(23, 59, 45, 0.08);
+      color: #f8fafc;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .replay-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .replay-title-wrap { display: flex; flex-direction: column; gap: 2px; }
-    .replay-title { font-size: 14px; font-weight: 700; letter-spacing: 0.01em; display: flex; align-items: center; gap: 8px; }
-    .replay-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.32); }
-    .replay-card.is-light .replay-badge { background: #e7f5e9; color: #194d37; border-color: #b8dfc2; }
-    .replay-sub { font-size: 11px; opacity: 0.72; }
+    .replay-title-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .replay-title { font-size: 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #ffffff; }
+    .replay-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .replay-sub { font-size: 12px; color: #cbd5e1; }
+    .replay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; }
     .replay-months { display: flex; flex-wrap: wrap; gap: 5px; }
     .replay-mbtn {
-      padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); color: inherit; cursor: pointer;
+      padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 700;
+      border: 1px solid #334155; background: #1e293b; color: #f1f5f9; cursor: pointer;
     }
-    .replay-card.is-light .replay-mbtn { background: #f1f4ef; border-color: #dce4de; color: #394d42; }
-    .replay-mbtn.active { background: #06b6d4; color: #04131c; border-color: #22d3ee; }
-    .replay-card.is-light .replay-mbtn.active { background: #194d37; color: #fff; border-color: #194d37; }
+    .replay-mbtn.active { background: #10b981; color: #05140e; border-color: #34d399; }
+    .replay-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 11px; border-radius: 9px; font-size: 11px; font-weight: 700; text-decoration: none;
+      background: rgba(34, 211, 238, 0.16); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.4);
+      white-space: nowrap;
+    }
+    .replay-link:hover { background: rgba(34, 211, 238, 0.28); }
     .replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
     .replay-btn {
-      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08); color: inherit; cursor: pointer;
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: 1px solid #475569; background: #1e293b; color: #f8fafc; cursor: pointer;
     }
-    .replay-card.is-light .replay-btn { background: #edf3ef; border-color: #d3dfd7; color: #194d37; }
-    .replay-btn.primary { background: linear-gradient(90deg, #6366f1, #06b6d4); color: #fff; border-color: transparent; }
-    .replay-card.is-light .replay-btn.primary { background: #194d37; color: #fff; }
-    .replay-range { flex: 1 1 160px; accent-color: #22d3ee; cursor: pointer; }
-    .replay-card.is-light .replay-range { accent-color: #194d37; }
-    .replay-grid { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: stretch; }
-    @media (max-width: 720px) { .replay-grid { grid-template-columns: 1fr; } }
-    .replay-stage { position: relative; border-radius: 14px; padding: 10px; background: rgba(4, 8, 18, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); min-height: 170px; }
-    .replay-card.is-light .replay-stage { background: #f5f8f6; border-color: #e1eae4; }
-    .replay-bars { display: grid; align-items: end; gap: 3px; height: 128px; padding-top: 10px; }
+    .replay-btn.primary { background: #10b981; color: #05140e; border-color: #34d399; }
+    .replay-range { flex: 1 1 120px; min-width: 0; accent-color: #34d399; cursor: pointer; }
+    .replay-grid { display: grid; grid-template-columns: minmax(0, 1fr) 205px; gap: 12px; align-items: stretch; }
+    @media (max-width: 760px) { .replay-grid { grid-template-columns: minmax(0, 1fr); } }
+    .replay-stage {
+      position: relative; border-radius: 14px; padding: 10px; background: #060b16;
+      border: 1px solid #1e293b; min-height: 168px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .replay-bars { display: grid; align-items: end; gap: 3px; height: 128px; padding-top: 10px; min-width: 240px; }
     .replay-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; }
-    .replay-bar { width: 100%; min-height: 3px; border-radius: 5px 5px 2px 2px; background: rgba(148, 163, 184, 0.35); transition: height 0.22s ease, opacity 0.2s ease, transform 0.16s ease; }
-    .replay-bar.good { background: linear-gradient(180deg, #34d399, #059669); }
-    .replay-bar.mid { background: linear-gradient(180deg, #fbbf24, #d97706); }
-    .replay-bar.low { background: linear-gradient(180deg, #fb7185, #e11d48); }
-    .replay-bar.steady { background: linear-gradient(180deg, #38bdf8, #0284c7); }
-    .replay-bar.future { opacity: 0.18; }
-    .replay-bar.current { outline: 2px solid #fff; transform: scaleY(1.04); box-shadow: 0 0 12px rgba(34, 211, 238, 0.65); }
-    .replay-bar-lbl { font-size: 8px; opacity: 0.65; margin-top: 3px; line-height: 1; }
-    .replay-side { border-radius: 14px; padding: 12px; background: rgba(4, 8, 18, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .replay-card.is-light .replay-side { background: #f5f8f6; border-color: #e1eae4; }
-    .replay-kpi-num { font-size: 16px; font-weight: 800; line-height: 1.15; }
-    .replay-kpi-lbl { font-size: 10px; opacity: 0.7; }
+    .replay-bar { width: 100%; min-height: 4px; border-radius: 5px 5px 2px 2px; background: #64748b; transition: height 0.28s ease, opacity 0.22s ease, transform 0.18s ease; }
+    .replay-bar.good { background: #10b981; }
+    .replay-bar.mid { background: #f59e0b; }
+    .replay-bar.low { background: #f43f5e; }
+    .replay-bar.steady { background: #38bdf8; }
+    .replay-bar.future { opacity: 0.25; }
+    .replay-bar.current { outline: 2px solid #ffffff; transform: scaleY(1.05); box-shadow: 0 0 12px rgba(52, 211, 153, 0.75); }
+    .replay-bar-lbl { font-size: 8px; font-weight: 600; color: #cbd5e1; margin-top: 4px; line-height: 1; }
+    .replay-side {
+      border-radius: 14px; padding: 12px; background: #060b16; border: 1px solid #1e293b;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0;
+    }
+    .replay-kpi-num { font-size: 16px; font-weight: 800; line-height: 1.2; color: #ffffff; word-break: break-word; }
+    .replay-kpi-lbl { font-size: 11px; color: #94a3b8; }
     .replay-ring-wrap { display: flex; align-items: center; gap: 10px; }
-    .replay-toast { margin-top: 10px; font-size: 11px; padding: 7px 10px; border-radius: 10px; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.25); display: flex; justify-content: space-between; gap: 8px; }
-    .replay-card.is-light .replay-toast { background: #e7f5e9; border-color: #bfe0c7; color: #174b35; }
+    .replay-toast {
+      margin-top: 10px; font-size: 12px; font-weight: 500; padding: 8px 12px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); color: #e2e8f0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .replay-card { padding: 12px; }
+      .replay-kpi-num { font-size: 15px; }
+    }
 </style>
 <script>
 (function() {
-  const MONTHS = [{"id": "2026-08", "label": "Август 2026", "short": "авг", "daysInMonth": 31, "plan": 2000000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "zal": [10016.0, 17512.0, 18890.0, 26663.0, 24158.0, 30531.0, 38132.0, 12337.0, 20746.0, 23081.0, 0.0, 32827.0, 32827.0, 29899.0, 24805.0, 26745.0, 42613.0, 56.0, 35642.0, 34146.0, 19130.0, 25009.0, 29425.0, 33094.0, 26661.0, 30454.0, 32798.0, 16146.0, 20508.0, 20753.0, 27341.0], "online": [4671.0, 14046.0, 21180.0, 7090.0, 11191.0, 7456.0, 6142.0, 22250.0, 18871.0, 21677.0, 5485.0, 13170.0, 14142.0, 9050.0, 12167.0, 20578.0, 7039.0, 15089.0, 12534.0, 12453.0, 8897.0, 12241.0, 12210.0, 2432.0, 7262.0, 7030.0, 8331.0, 7273.0, 7898.0, 12716.0, 6397.0], "checks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "2026-09", "label": "Сентябрь 2026", "short": "сен", "daysInMonth": 30, "plan": 2000000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "zal": [42975.0, 50200.0, 48747.0, 48675.0, 38831.0, 21476.0, 41349.0, 55236.0, 38057.0, 37746.0, 39627.0, 24028.0, 19867.0, 35392.0, 38499.0, 25982.0, 36038.0, 44481.0, 30118.0, 25022.0, 30849.0, 41344.0, 50583.0, 37757.0, 48606.0, 32237.0, 24586.0, 35115.0, 50798.0, 44683.0], "online": [3531.0, 8230.0, 5427.0, 7501.0, 1890.0, 5112.0, 9882.0, 7447.0, 4899.0, 5950.0, 18902.0, 15704.0, 11432.0, 5528.0, 4264.0, 5528.0, 4688.0, 9610.0, 6310.0, 5934.0, 10773.0, 7320.0, 11612.0, 8825.0, 7616.0, 10704.0, 5392.0, 627.0, 3789.0, 2954.0], "checks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "2026-10", "label": "Октябрь 2026", "short": "окт", "daysInMonth": 31, "plan": 2000000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "zal": [47328.0, 36473.0, 30452.0, 17088.0, 82957.0, 0.0, 36898.0, 34907.0, 32052.0, 24716.0, 21267.0, 30381.0, 51540.0, 43937.0, 43648.0, 57326.0, 19097.0, 16546.0, 45885.0, 41861.0, 46116.0, 42542.0, 43946.0, 31737.0, 18689.0, 36110.0, 44874.0, 41336.0, 53845.0, 47041.0, 30115.0], "online": [4301.0, 9371.0, 10974.0, 1904.0, 4452.0, 7914.0, 5749.0, 9574.0, 12077.0, 2090.0, 4287.0, 3624.0, 9298.0, 1760.0, 5611.0, 12057.0, 4515.0, 8471.0, 5454.0, 3558.0, 8988.0, 11488.0, 11652.0, 8830.0, 3796.0, 4571.0, 10856.0, 5291.0, 5412.0, 11717.0, 6462.0], "checks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "2026-11", "label": "Ноябрь 2026", "short": "ноя", "daysInMonth": 30, "plan": 2000000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "zal": [20068.0, 35249.0, 44559.0, 13675.0, 33242.0, 39044.0, 26700.0, 14639.0, 35129.0, 51520.0, 41479.0, 38046.0, 33870.0, 25548.0, 13886.0, 30415.0, 35859.0, 32432.0, 27668.0, 38524.0, 26369.0, 9121.0, 24978.0, 32882.0, 35791.0, 29407.0, 34404.0, 26033.0, 17577.0, 33700.0], "online": [5207.0, 6961.0, 6873.0, 5675.0, 8199.0, 4423.0, 2392.0, 0.0, 5109.0, 3504.0, 0.0, 403.0, 9611.0, 0.0, 4720.0, 12647.0, 8599.0, 5176.0, 2889.0, 2540.0, 17544.0, 6862.0, 1768.0, 3464.0, 8621.0, 5323.0, 5541.0, 5115.0, 2495.0, 3724.0], "checks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "2026-12", "label": "Декабрь 2026", "short": "дек", "daysInMonth": 31, "plan": 2000000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "zal": [34748.0, 22303.0, 30660.0, 26609.0, 20250.0, 10507.0, 27103.0, 28644.0, 23127.0, 26493.0, 41117.0, 18586.0, 18097.0, 31879.0, 41125.0, 45535.0, 32716.0, 32161.0, 13570.0, 11720.0, 17445.0, 20565.0, 22690.0, 23858.0, 24081.0, 25333.0, 5487.0, 0.0, 0.0, 0.0, 0.0], "online": [7076.0, 3149.0, 9632.0, 8684.0, 7200.0, 6137.0, 0.0, 3697.0, 4244.0, 4698.0, 6334.0, 14798.0, 6546.0, 4378.0, 6053.0, 8684.0, 3749.0, 5199.0, 7407.0, 13334.0, 3209.0, 1301.0, 4993.0, 7877.0, 12676.0, 7400.0, 2794.0, 0.0, 0.0, 0.0, 0.0], "checks": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}];
+  const MONTHS = [{"id": "2026-08", "label": "Август 2026", "short": "авг", "daysInMonth": 31, "plan": 1600000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "zal": [37504.0, 27598.0, 20625.0, 18080.0, 31720.0, 30406.0, 40070.0, 38226.0, 30037.0, 27721.0, 23901.0, 26748.0, 24779.0, 33657.0, 39158.0, 29695.0, 26087.0, 16491.0, 24411.0, 25940.0, 39844.0, 44950.0, 36010.0, 22965.0, 21618.0, 30669.0, 26572.0, 29719.0, 36300.0, 32871.0, 25644.0], "online": [11710.0, 5307.0, 5822.0, 5458.0, 8820.0, 9625.0, 14929.0, 13463.0, 9454.0, 9608.0, 7906.0, 9731.0, 8776.0, 7328.0, 14147.0, 10873.0, 8494.0, 7691.0, 11172.0, 10015.0, 13662.0, 18411.0, 14163.0, 10221.0, 9569.0, 14779.0, 13381.0, 7825.0, 9233.0, 10111.0, 12194.0]}, {"id": "2026-09", "label": "Сентябрь 2026", "short": "сен", "daysInMonth": 30, "plan": 1600000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "zal": [33495.0, 36520.0, 35404.0, 29005.0, 43078.0, 42053.0, 27793.0, 33824.0, 30928.0, 37386.0, 41225.0, 47595.0, 40950.0, 25909.0, 35767.0, 29368.0, 29852.0, 23920.0, 47085.0, 39293.0, 23845.0, 34328.0, 35367.0, 31614.0, 41825.0, 38835.0, 43529.0, 29866.0, 30960.0, 29779.0], "online": [15091.0, 11160.0, 13839.0, 10639.0, 19692.0, 11034.0, 8432.0, 11547.0, 6798.0, 14022.0, 8478.0, 9364.0, 17222.0, 6655.0, 12237.0, 7365.0, 8669.0, 9353.0, 11012.0, 13708.0, 7982.0, 12340.0, 14246.0, 8376.0, 9142.0, 9161.0, 17952.0, 11062.0, 8064.0, 10771.0]}, {"id": "2026-10", "label": "Октябрь 2026", "short": "окт", "daysInMonth": 31, "plan": 1600000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "zal": [32090.0, 37228.0, 45740.0, 37623.0, 28916.0, 34800.0, 38977.0, 31925.0, 41309.0, 55324.0, 43160.0, 32438.0, 33865.0, 38060.0, 42124.0, 51345.0, 40311.0, 38212.0, 34298.0, 27380.0, 30745.0, 31825.0, 38424.0, 40086.0, 35170.0, 34050.0, 34196.0, 35243.0, 32622.0, 49782.0, 42202.0], "online": [10980.0, 11055.0, 14044.0, 14198.0, 6931.0, 16410.0, 11524.0, 13268.0, 9321.0, 14195.0, 13847.0, 9954.0, 9100.0, 11484.0, 11505.0, 12690.0, 11131.0, 13210.0, 12096.0, 10063.0, 11991.0, 12813.0, 16259.0, 11059.0, 10613.0, 6950.0, 9685.0, 9885.0, 10019.0, 11987.0, 11718.0]}, {"id": "2026-11", "label": "Ноябрь 2026", "short": "ноя", "daysInMonth": 30, "plan": 1600000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "zal": [34748.0, 27391.0, 27395.0, 20870.0, 28898.0, 44309.0, 38815.0, 34017.0, 32373.0, 33984.0, 37381.0, 33894.0, 46417.0, 37858.0, 36071.0, 24175.0, 31949.0, 23891.0, 33176.0, 38433.0, 49204.0, 40627.0, 27063.0, 28675.0, 37589.0, 32626.0, 48111.0, 50312.0, 32987.0, 24485.0], "online": [9365.0, 9543.0, 10232.0, 6577.0, 13920.0, 18901.0, 17190.0, 11514.0, 6987.0, 12247.0, 10381.0, 12844.0, 17595.0, 8033.0, 17557.0, 12711.0, 11355.0, 11581.0, 11871.0, 11653.0, 14970.0, 14517.0, 8670.0, 14691.0, 18786.0, 14453.0, 12585.0, 15973.0, 15578.0, 8588.0]}, {"id": "2026-12", "label": "Декабрь 2026", "short": "дек", "daysInMonth": 31, "plan": 1600000.0, "activeDays": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "zal": [31166.0, 41296.0, 45583.0, 51633.0, 49152.0, 41577.0, 34198.0, 31540.0, 38067.0, 44425.0, 44648.0, 53307.0, 41051.0, 31797.0, 30166.0, 33228.0, 35451.0, 53911.0, 69685.0, 61072.0, 35795.0, 33756.0, 43618.0, 39684.0, 66902.0, 69475.0, 13415.0, 0.0, 0.0, 0.0, 0.0], "online": [12866.0, 15451.0, 11610.0, 10172.0, 17739.0, 9464.0, 9600.0, 10472.0, 9672.0, 16382.0, 13119.0, 13060.0, 20047.0, 12280.0, 7382.0, 13882.0, 10218.0, 9200.0, 17107.0, 18719.0, 15522.0, 7876.0, 8999.0, 9394.0, 13447.0, 17661.0, 2261.0, 0.0, 0.0, 0.0, 0.0]}];
   const fmtRub = n => new Intl.NumberFormat('ru-RU').format(Math.round(n || 0)) + ' ₽';
 
   function mountReplayWidget(container, opts = {}) {
     if (!container || !MONTHS.length) return;
-    const isLight = !!opts.light;
-    const autoPlayDefault = opts.autoplay !== false;
     let mIdx = MONTHS.length - 1;
     let stepIdx = 0;
-    let playing = autoPlayDefault;
-    let speed = 1;
+    let playing = opts.autoplay === true;
+    let speed = 0.5;
     let timer = null;
 
     container.innerHTML = `
-      <div class="replay-card ${isLight ? 'is-light' : ''}">
+      <div class="replay-card">
         <div class="replay-top">
           <div class="replay-title-wrap">
             <div class="replay-title">
-              <span>Анимация месяца · «Твоё кафе»</span>
+              <span>Динамика по дням</span>
               <span class="replay-badge" data-rp="tag"></span>
             </div>
-            <div class="replay-sub">Реальные данные демо-таблиц (зал + онлайн)</div>
+            <div class="replay-sub">Демо-данные 5 месяцев · зал + онлайн</div>
           </div>
-          <div class="replay-months" data-rp="months"></div>
+          <div class="replay-actions">
+            <div class="replay-months" data-rp="months"></div>
+            <a class="replay-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer">demo.1neuro.ru ↗</a>
+          </div>
         </div>
         <div class="replay-controls">
           <button type="button" class="replay-btn primary" data-rp="play">${playing ? 'Пауза' : 'Пуск'}</button>
-          <button type="button" class="replay-btn" data-rp="restart">↺</button>
+          <button type="button" class="replay-btn" data-rp="restart" title="Сначала">↺</button>
           <input type="range" class="replay-range" data-rp="range" min="0" max="0" value="0" aria-label="Перемотка по дням месяца">
-          <button type="button" class="replay-btn" data-rp="speed">1×</button>
+          <button type="button" class="replay-btn" data-rp="speed" title="Скорость">0.5×</button>
         </div>
         <div class="replay-grid">
-          <div class="replay-stage">
-            <div class="replay-bars" data-rp="bars"></div>
-          </div>
+          <div class="replay-stage"><div class="replay-bars" data-rp="bars"></div></div>
           <div class="replay-side">
-            <div>
-              <div class="replay-kpi-lbl">День и оборот</div>
-              <div class="replay-kpi-num" data-rp="dayRev">—</div>
-            </div>
-            <div>
-              <div class="replay-kpi-lbl">Накоплено за месяц</div>
-              <div class="replay-kpi-num" data-rp="cumRev">—</div>
-            </div>
+            <div><div class="replay-kpi-lbl">День и оборот</div><div class="replay-kpi-num" data-rp="dayRev">—</div></div>
+            <div><div class="replay-kpi-lbl">Накоплено за месяц</div><div class="replay-kpi-num" data-rp="cumRev">—</div></div>
             <div class="replay-ring-wrap">
               <svg width="54" height="54" viewBox="0 0 54 54">
-                <circle cx="27" cy="27" r="21" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>
-                <circle data-rp="ring" cx="27" cy="27" r="21" fill="none" stroke="${isLight ? '#194d37' : '#22d3ee'}" stroke-width="6" stroke-linecap="round" transform="rotate(-90 27 27)" stroke-dasharray="131.95" stroke-dashoffset="131.95"/>
+                <circle cx="27" cy="27" r="21" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="6"/>
+                <circle data-rp="ring" cx="27" cy="27" r="21" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" transform="rotate(-90 27 27)" stroke-dasharray="131.95" stroke-dashoffset="131.95"/>
               </svg>
-              <div>
-                <div class="replay-kpi-num" data-rp="planPct" style="font-size:14px;">0%</div>
-                <div class="replay-kpi-lbl">от плана</div>
-              </div>
+              <div><div class="replay-kpi-num" data-rp="planPct" style="font-size:14px;">0%</div><div class="replay-kpi-lbl">от плана</div></div>
             </div>
           </div>
         </div>
-        <div class="replay-toast">
-          <span data-rp="toast">Загрузка...</span>
-          <span data-rp="split"></span>
-        </div>
+        <div class="replay-toast"><span data-rp="toast">Загрузка...</span><span data-rp="split"></span></div>
       </div>
     `;
 
@@ -2381,34 +2365,39 @@
 
       const onlShare = curGross > 0 ? Math.round((curOnl / curGross) * 100) : 0;
       elSplit.textContent = `Зал ${100 - onlShare}% · Онлайн ${onlShare}%`;
-      if (curGross >= 70000) elToast.textContent = `🚀 Пик дня (${curDay} ${m.short}): выручка выше 70 000 ₽`;
-      else if (curGross >= 60000) elToast.textContent = `🔥 Сильный день (${curDay} ${m.short}): пробили 60 000 ₽`;
-      else elToast.textContent = `Перемотка: ${curDay} ${m.short} — кликните столбик или ползунок`;
+      if (curGross >= 70000) elToast.textContent = `🚀 Отличный день (${curDay} ${m.short}): выше 70 000 ₽`;
+      else if (curGross >= 60000) elToast.textContent = `🔥 Хороший день (${curDay} ${m.short}): пробили 60 000 ₽`;
+      else elToast.textContent = `День ${curDay} ${m.short} — кликните столбик или ползунок`;
     }
 
     function schedule() {
       clearTimeout(timer);
       if (!playing) return;
+      const intervalMs = Math.round(650 / speed); // 0.5x = 1300ms
       timer = setTimeout(() => {
         const m = MONTHS[mIdx];
         const days = m.activeDays && m.activeDays.length ? m.activeDays : Array.from({ length: m.daysInMonth }, (_, i) => i + 1);
         if (stepIdx < days.length - 1) stepIdx += 1;
         else { mIdx = (mIdx + 1) % MONTHS.length; stepIdx = 0; buildMonthButtons(); }
         render(); schedule();
-      }, Math.round(420 / speed));
+      }, intervalMs);
     }
 
     elPlay.onclick = () => { playing = !playing; elPlay.textContent = playing ? 'Пауза' : 'Пуск'; schedule(); };
     elRestart.onclick = () => { stepIdx = 0; render(); if (playing) schedule(); };
     elRange.oninput = () => { stepIdx = Number(elRange.value) || 0; render(); };
-    elSpeed.onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; elSpeed.textContent = speed + '×'; schedule(); };
+    elSpeed.onclick = () => {
+      speed = speed === 0.5 ? 1 : speed === 1 ? 2 : 0.5;
+      elSpeed.textContent = speed + '×';
+      schedule();
+    };
 
     buildMonthButtons(); render(); schedule();
   }
 
   window.mountCafeReplayWidget = mountReplayWidget;
   document.querySelectorAll('[data-cafe-replay]').forEach(el => {
-    mountReplayWidget(el, { light: el.dataset.theme === 'light', autoplay: el.dataset.autoplay !== 'false' });
+    mountReplayWidget(el, { autoplay: el.dataset.autoplay === 'true' });
   });
 })();
 </script>
