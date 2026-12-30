@@ -236,6 +236,32 @@
             }
         }
     </style>
+
+    <style>
+        /* EP — Engineering Portfolio preview mockups inside #miniapp-catalog */
+        #miniapp-catalog .site-browser,
+        #miniapp-catalog .site-phone {
+            background: #0b0d10 !important;
+            border-color: rgba(249, 115, 22, 0.45) !important;
+        }
+        #miniapp-catalog .site-browser-bar,
+        #miniapp-catalog .site-phone-top,
+        #miniapp-catalog .site-phone-nav {
+            background: #14171c !important;
+        }
+        #miniapp-catalog .site-prod-card {
+            background: #ffffff !important;
+            border-color: #e4e4e7 !important;
+            color: #0b0d10 !important;
+        }
+        #miniapp-catalog .site-prod-card .text-white {
+            color: #0b0d10 !important;
+        }
+        #miniapp-catalog .site-prod-card .text-cyan-300 {
+            color: #ea580c !important;
+        }
+    </style>
+
 </head>
 <body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative">
 
@@ -330,7 +356,7 @@
 
                     <!-- Interactive Stickers Hint Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-400/20 text-xs text-indigo-200/90">
-                        <span>🤖 Есть вопрос? Нажми на робота в углу — заявка уйдёт на почту и в мессенджер (робота можно перетаскивать!)</span>
+                        
                     </div>
 
                     <!-- Quick Trust Metrics -->
@@ -340,7 +366,7 @@
                             <div class="text-xs text-zinc-500 mt-0.5">до живого прототипа</div>
                         </div>
                         <div>
-                            <div class="font-display text-lg sm:text-xl font-semibold text-white">от 15к ₽</div>
+                            <div class="font-display text-lg sm:text-xl font-semibold text-white">Под задачу</div>
                             <div class="text-xs text-zinc-500 mt-0.5">понятный фикс-бюджет</div>
                         </div>
                         <div>
@@ -452,7 +478,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                 </div>
                                 <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] text-xs font-semibold text-cyan-300">
-                                    от 25 000 ₽
+                                    Под проект
                                 </span>
                             </div>
                             <h3 class="font-display text-lg font-semibold text-white mb-2.5">Telegram Mini Apps и боты</h3>
@@ -473,7 +499,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                                 </div>
                                 <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] text-xs font-semibold text-cyan-300">
-                                    от 20 000 ₽
+                                    Под проект
                                 </span>
                             </div>
                             <h3 class="font-display text-lg font-semibold text-white mb-2.5">Дашборды и автоматизация</h3>
@@ -494,7 +520,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 </div>
                                 <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] text-xs font-semibold text-cyan-300">
-                                    от 15 000 ₽
+                                    Под проект
                                 </span>
                             </div>
                             <h3 class="font-display text-lg font-semibold text-white mb-2.5">ИИ-контент и медиа</h3>
@@ -515,7 +541,7 @@
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                 </div>
                                 <span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] text-xs font-semibold text-cyan-300">
-                                    от 20 000 ₽
+                                    Под проект
                                 </span>
                             </div>
                             <h3 class="font-display text-lg font-semibold text-white mb-2.5">Экраны и киоски</h3>
@@ -668,16 +694,16 @@
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                             <!-- Desktop Browser Mockup -->
-                            <button type="button" onclick="openInterfaceViewer(0)" class="lg:col-span-8 site-mock-btn group text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр каталога НордТех">
+                            <button type="button" onclick="openInterfaceViewer(0)" class="lg:col-span-8 site-mock-btn group text-left focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр каталога EP — Engineering Portfolio">
                                 <div class="site-browser">
                                     <div class="site-browser-bar">
                                         <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-rose-400/80 inline-block"></i><i class="w-2 h-2 rounded-full bg-amber-400/80 inline-block"></i><i class="w-2 h-2 rounded-full bg-emerald-400/80 inline-block"></i></span>
-                                        <span class="site-url">nordtech.1neuro.ru/catalog</span>
+                                        <span class="site-url">ep.1neuro.ru/catalog</span>
                                         <span class="text-[10px] text-cyan-300 font-semibold hidden sm:inline">Открыть ↗</span>
                                     </div>
                                     <div class="p-3 sm:p-4 space-y-3">
                                         <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <div class="text-xs font-bold text-white">НордТех <span class="font-normal text-zinc-400">· каталог модулей</span></div>
+                                            <div class="text-xs font-bold text-white">EP — Engineering Portfolio <span class="font-normal text-zinc-400">· каталог модулей</span></div>
                                             <div class="flex flex-wrap gap-1.5 text-[10px]">
                                                 <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold">Все (6)</span>
                                                 <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-400">Конвейеры</span>
@@ -693,7 +719,7 @@
                                                     <rect x="30" y="13" width="22" height="11" rx="2" fill="#0ea5e9" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1"/>
                                                     <rect x="64" y="15" width="18" height="9" rx="2" fill="#6366f1" fill-opacity="0.45" stroke="#818cf8" stroke-width="1"/>
                                                 </svg>
-                                                <div class="text-[9px] font-mono text-cyan-300">NT-RL200</div>
+                                                <div class="text-[9px] font-mono text-cyan-300">EP-RL200</div>
                                                 <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Роликовый конвейер RL-200</div>
                                                 <div class="flex items-center justify-between mt-1.5">
                                                     <span class="text-[11px] font-bold text-white">189 000 ₽</span>
@@ -706,7 +732,7 @@
                                                     <path d="M56 28 H108" stroke="#6366f1" stroke-width="5" stroke-linecap="round" fill="none"/>
                                                     <circle cx="58" cy="28" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
                                                 </svg>
-                                                <div class="text-[9px] font-mono text-cyan-300">NT-DV320</div>
+                                                <div class="text-[9px] font-mono text-cyan-300">EP-DV320</div>
                                                 <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Модуль отвода DV-320</div>
                                                 <div class="flex items-center justify-between mt-1.5">
                                                     <span class="text-[11px] font-bold text-white">315 000 ₽</span>
@@ -719,7 +745,7 @@
                                                     <line x1="22" y1="14" x2="98" y2="14" stroke="#38bdf8" stroke-width="2"/><line x1="22" y1="24" x2="98" y2="24" stroke="#38bdf8" stroke-width="2"/><line x1="22" y1="34" x2="98" y2="34" stroke="#38bdf8" stroke-width="2"/>
                                                     <rect x="29" y="17" width="16" height="6" rx="1" fill="#10b981" fill-opacity="0.5"/><rect x="52" y="27" width="22" height="6" rx="1" fill="#6366f1" fill-opacity="0.5"/>
                                                 </svg>
-                                                <div class="text-[9px] font-mono text-cyan-300">NT-SR400</div>
+                                                <div class="text-[9px] font-mono text-cyan-300">EP-SR400</div>
                                                 <div class="text-[11px] font-semibold text-white leading-tight mt-0.5">Модульный стеллаж SR-400</div>
                                                 <div class="flex items-center justify-between mt-1.5">
                                                     <span class="text-[11px] font-bold text-white">64 000 ₽</span>
@@ -732,16 +758,16 @@
                             </button>
 
                             <!-- Mobile Telegram Mini App Mockup -->
-                            <button type="button" onclick="openInterfaceViewer(2)" class="lg:col-span-4 site-mock-btn group text-left flex justify-center focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр Telegram Mini App НордТех">
+                            <button type="button" onclick="openInterfaceViewer(2)" class="lg:col-span-4 site-mock-btn group text-left flex justify-center focus:outline-none focus:ring-2 focus:ring-cyan-400/60" aria-label="Открыть просмотр Telegram Mini App EP — Engineering Portfolio">
                                 <div class="site-phone w-full max-w-[270px]">
                                     <div class="site-phone-top">
-                                        <span class="text-[10px] font-semibold text-white">Telegram · НордТех</span>
+                                        <span class="text-[10px] font-semibold text-white">Telegram · EP — Engineering Portfolio</span>
                                         <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold">Mini App</span>
                                     </div>
                                     <div class="p-3 space-y-2.5 flex-1">
                                         <div class="rounded-xl bg-[#0b1324] border border-white/[0.08] p-2.5">
                                             <div class="flex items-center justify-between">
-                                                <span class="text-[9px] font-mono text-cyan-300">NT-RL200</span>
+                                                <span class="text-[9px] font-mono text-cyan-300">EP-RL200</span>
                                                 <span class="text-[9px] text-emerald-300 font-semibold">● В наличии</span>
                                             </div>
                                             <div class="text-xs font-bold text-white mt-0.5">Роликовый конвейер RL-200</div>
@@ -877,7 +903,7 @@
                                 Дашборд учёта «Твоё кафе»
                             </h3>
                             <p class="text-sm text-zinc-400 leading-relaxed">
-                                Живое демо на вымышленных данных за 5 месяцев: зал, киоск самообслуживания, доставка, онлайн-сайт, сверка с банком и динамика по дням недели.
+                                Образец дашборда с демо-данными за 5 месяцев: зал, киоск самообслуживания, доставка, онлайн-сайт, сверка с банком и динамика по дням недели. В рабочей версии подключаются ваши реальные отчёты iiko, 1С, Excel и банки.
                             </p>
                             <div class="flex flex-wrap gap-3 pt-1">
                                 <a id="demo-cafe-link" href="https://demo.1neuro.ru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05140e] text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
@@ -1556,7 +1582,7 @@
             {
                 tag: 'Live-демо • Дашборд учёта',
                 title: 'Дашборд выручки «Твоё кафе»',
-                description: 'Автоматический разбор Excel-отчётов в один удобный экран для телефона: зал, киоск самообслуживания, доставка, онлайн-сайт и сверка с банком на вымышленных данных за 5 месяцев.',
+                description: 'Образец дашборда с демо-данными. В работе система автоматически разбирает ваши Excel- и кассовые отчёты в один удобный экран для телефона с автосверкой с банком.',
                 metrics: [
                     { label: 'Оборот (демо, 5 мес.)', value: '7,08 млн ₽' },
                     { label: 'Ср. чек киоск / касса', value: '+19,5%' }
@@ -2323,7 +2349,7 @@
         const IV_SCREENS = [
             {
                 pill: '1. Каталог',
-                title: 'Каталог с фильтрами и карточками («НордТех»)',
+                title: 'Каталог с фильтрами и карточками («EP — Engineering Portfolio»)',
                 hash: '#catalog',
                 render: () => `
                     <div class="space-y-4">
@@ -2336,9 +2362,9 @@
                         </div>
                         <div class="grid sm:grid-cols-3 gap-3">
                             ${[
-                                ['NT-RL200', 'Роликовый конвейер', 'В наличии', '189 000 ₽', 'emerald'],
-                                ['NT-VS90', 'Арка 3D-сканирования', 'В наличии', '420 000 ₽', 'emerald'],
-                                ['NT-PLC80', 'Шкаф АСУ / HMI', 'Под заказ', '295 000 ₽', 'amber']
+                                ['EP-RL200', 'Роликовый конвейер', 'В наличии', '189 000 ₽', 'emerald'],
+                                ['EP-VS90', 'Арка 3D-сканирования', 'В наличии', '420 000 ₽', 'emerald'],
+                                ['EP-PLC80', 'Шкаф АСУ / HMI', 'Под заказ', '295 000 ₽', 'amber']
                             ].map(([sku, name, st, price, col]) => `
                                 <div class="p-3.5 rounded-2xl bg-[#050912] border border-white/[0.1] space-y-2.5">
                                     <div class="aspect-[16/9] rounded-xl bg-gradient-to-br from-cyan-500/15 via-slate-900 to-indigo-500/20 border border-white/[0.08] flex items-center justify-center font-mono text-xs text-cyan-300">${sku}</div>
@@ -2383,7 +2409,7 @@
                     <div class="grid sm:grid-cols-12 gap-6 items-center">
                         <div class="sm:col-span-5 flex justify-center">
                             <div class="w-[210px] rounded-[28px] bg-[#050912] border-4 border-zinc-700 p-3 space-y-2.5">
-                                <div class="text-center text-[10px] text-cyan-300 font-semibold border-b border-white/[0.08] pb-1.5">НордТех • mini app</div>
+                                <div class="text-center text-[10px] text-cyan-300 font-semibold border-b border-white/[0.08] pb-1.5">EP — Engineering Portfolio • mini app</div>
                                 <div class="p-2.5 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/20 text-[11px] font-semibold text-white">Модульные конвейеры</div>
                                 <div class="grid grid-cols-2 gap-1.5 text-[10px] text-center">
                                     <div class="p-2 rounded-lg bg-white/[0.04] text-zinc-200">6 модулей</div>
@@ -2409,13 +2435,13 @@
                     <div class="space-y-3">
                         <div class="rounded-xl bg-white text-slate-900 p-5 text-xs space-y-3 max-w-xl mx-auto shadow-xl">
                             <div class="flex justify-between border-b-2 border-slate-900 pb-2">
-                                <span class="font-bold text-sm">НордТех · Прайс-лист</span>
+                                <span class="font-bold text-sm">EP — Engineering Portfolio · Прайс-лист</span>
                                 <span class="text-slate-500">Демо-версия A4</span>
                             </div>
                             <div class="space-y-1.5 divide-y divide-slate-200">
-                                <div class="pt-1 flex justify-between"><span>NT-RL200 · Роликовый конвейер</span><span class="font-bold">189 000 ₽</span></div>
-                                <div class="pt-1.5 flex justify-between"><span>NT-VS90 · Арка 3D-сканирования</span><span class="font-bold">420 000 ₽</span></div>
-                                <div class="pt-1.5 flex justify-between"><span>NT-SR400 · Модульный стеллаж</span><span class="font-bold">64 000 ₽</span></div>
+                                <div class="pt-1 flex justify-between"><span>EP-RL200 · Роликовый конвейер</span><span class="font-bold">189 000 ₽</span></div>
+                                <div class="pt-1.5 flex justify-between"><span>EP-VS90 · Арка 3D-сканирования</span><span class="font-bold">420 000 ₽</span></div>
+                                <div class="pt-1.5 flex justify-between"><span>EP-SR400 · Модульный стеллаж</span><span class="font-bold">64 000 ₽</span></div>
                             </div>
                         </div>
                         <p class="text-xs text-zinc-400 text-center">Кнопка «Распечатать / PDF» убирает всё лишнее и выводит на лист только чистый белый бланк.</p>
@@ -2431,11 +2457,11 @@
                             <div class="px-4 py-2 bg-white/[0.04] border-b border-white/[0.08] font-mono text-[11px] text-zinc-400">cms / collections / equipment</div>
                             <div class="p-4 space-y-2">
                                 <div class="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-                                    <span class="text-white">NT-RL200 · Конвейер RL-200</span>
+                                    <span class="text-white">EP-RL200 · Конвейер RL-200</span>
                                     <span class="text-emerald-300 font-semibold">В наличии · 189 000 ₽</span>
                                 </div>
                                 <div class="flex items-center justify-between p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/25">
-                                    <span class="text-white">NT-DV320 · Модуль отвода DV-320</span>
+                                    <span class="text-white">EP-DV320 · Модуль отвода DV-320</span>
                                     <span class="text-amber-300 font-semibold">Под заказ · Изменить</span>
                                 </div>
                             </div>
@@ -2487,7 +2513,7 @@
                                 <div class="dash-mock-tsub" style="font-size:11px;">Безнал в кассе: 37 230 ₽ · расхождение Δ 3 295 ₽</div>
                             </div>
                         </div>
-                        <p class="text-[11px] text-[#4b6356] mt-3">Обезличенные демо-данные из проекта demo.1neuro.ru (оформление fresh).</p>
+                        <p class="text-[11px] text-[#4b6356] mt-3">Пример интерфейса (demo.1neuro.ru). В рабочей версии подключаются ваши реальные данные.</p>
                     </div>`
             },
             {
@@ -2699,7 +2725,7 @@
               <span>Динамика по дням</span>
               <span class="replay-badge" data-rp="tag"></span>
             </div>
-            <div class="replay-sub">Демо-данные 5 месяцев · зал + онлайн</div>
+            <div class="replay-sub">Пример отчёта · зал + онлайн</div>
           </div>
           <div class="replay-actions">
             <div class="replay-months" data-rp="months"></div>
